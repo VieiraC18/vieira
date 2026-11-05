@@ -4791,30 +4791,6 @@ html[data-theme="light"] .hero-section {
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
-.install-prompt {
-  position: fixed;
-  bottom: 18px;
-  right: 18px;
-  z-index: 40;
-  display: flex;
-  gap: 8px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  padding: 6px;
-}
-.install-prompt button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: transparent;
-  color: var(--ink);
-  border: 0;
-  padding: 10px;
-  min-height: 44px;
-  cursor: pointer;
-}
 .difference-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4933,11 +4909,4 @@ html[data-theme="light"] .hero-section {
   display: grid;
   place-items: center;
   padding-top: 90px;
-}
-
-.install-prompt {
-  position: static;
-  width: fit-content;
-  max-width: calc(100% - 36px);
-  margin: 0 auto 36px;
 }
