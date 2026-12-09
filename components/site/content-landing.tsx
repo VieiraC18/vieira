@@ -1,11 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  CircleDot,
-  Workflow,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, CircleDot } from "lucide-react";
 import type { LandingContent, ServiceSlug } from "@/lib/site-content";
 import { servicePageNames, servicePages } from "@/lib/site-content";
 import { getContent, getPublicServices } from "@/lib/server/public";
@@ -14,6 +8,48 @@ import { JsonLd } from "@/components/site/json-ld";
 import { ServiceCatalog } from "@/components/site/service-catalog";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
+import styles from "./public-content.module.css";
+
+const landingPreviews: Record<
+  ServiceSlug,
+  { example: string; title: string; text: string }
+> = {
+  servicos: {
+    example: "sites",
+    title: "Do portfólio ao pedido de orçamento",
+    text: "Veja como um site pode apresentar seu trabalho e já organizar os dados de cada pedido.",
+  },
+  solucoes: {
+    example: "sistemas",
+    title: "Uma ordem de serviço do início à entrega",
+    text: "Acompanhe como atendimento e equipe técnica trabalham no mesmo painel.",
+  },
+  automacao: {
+    example: "automacoes",
+    title: "Um pedido de ponta a ponta",
+    text: "Acompanhe como uma automação recebe, valida e encaminha um pedido para a equipe.",
+  },
+  dados: {
+    example: "dados",
+    title: "Um painel para comparar canais de venda",
+    text: "Alterne entre e-commerce e lojas físicas para ver o gráfico e a receita mudarem.",
+  },
+  "inteligencia-artificial": {
+    example: "ia",
+    title: "Uma resposta com a fonte à vista",
+    text: "Acompanhe a consulta ao manual interno e a preparação de uma resposta para revisão.",
+  },
+  consultoria: {
+    example: "automacoes",
+    title: "Onde vale automatizar primeiro?",
+    text: "Explore um fluxo de pedidos para ver quais etapas podem ser automatizadas e quais informações precisam circular.",
+  },
+  assessoria: {
+    example: "dados",
+    title: "Os indicadores em um só painel",
+    text: "Veja como um painel reúne informações de vários canais para acompanhar a operação.",
+  },
+};
 
 export async function getLandingContent(slug: ServiceSlug) {
   return getContent<LandingContent>(`page:${slug}`, {
@@ -34,6 +70,7 @@ export async function landingMetadata(slug: ServiceSlug) {
 }
 
 export async function ContentLanding({ slug }: { slug: ServiceSlug }) {
+  const preview = landingPreviews[slug];
   const [content, origin, services] = await Promise.all([
     getLandingContent(slug),
     getSiteOrigin(),
@@ -90,22 +127,18 @@ export async function ContentLanding({ slug }: { slug: ServiceSlug }) {
               </Link>
             </div>
           </div>
-          <div className="inner-hero-visual">
-            <div className="inner-visual-grid" />
-            <div className="inner-visual-core">
-              <Workflow size={27} />
-            </div>
-            <div className="inner-visual-node inner-visual-node-a">
-              PROCESSO
-            </div>
-            <div className="inner-visual-node inner-visual-node-b">DADOS</div>
-            <div className="inner-visual-node inner-visual-node-c">
-              SISTEMAS
-            </div>
-            <span className="inner-visual-caption">
-              ENTENDER → DESENHAR → DESENVOLVER
+          <Link
+            className={styles.landingPreview}
+            href={`/?exemplo=${preview.example}#demonstracoes`}
+          >
+            <span>
+              Demonstração interativa <ArrowUpRight size={18} />
             </span>
-          </div>
+            <div>
+              <strong>{preview.title}</strong>
+              <p>{preview.text}</p>
+            </div>
+          </Link>
         </div>
       </section>
       <section className="section service-detail-section">

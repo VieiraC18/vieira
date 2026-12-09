@@ -8,26 +8,24 @@ import { BrandIcon, BrandLogo } from "@/components/brand/brand";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 
 const links = [
+  ["Demonstrações", "/#demonstracoes"],
   ["Soluções", "/solucoes"],
   ["Serviços", "/servicos"],
+  ["Projetos", "/projetos"],
+  ["Sobre", "/sobre"],
+];
+
+const mobileLinks = [
+  ...links,
   ["Automação", "/automacao"],
   ["Dados", "/dados"],
   ["IA", "/inteligencia-artificial"],
-  ["Projetos", "/projetos"],
-  ["Sobre", "/sobre"],
 ];
 
 export function SiteNav() {
   const pathname = usePathname();
   const menuRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 16);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
   useEffect(() => {
     document.body.classList.toggle("menu-open", open);
     return () => document.body.classList.remove("menu-open");
@@ -41,7 +39,7 @@ export function SiteNav() {
     setOpen(false);
   }
   return (
-    <header className={`site-header${scrolled ? " site-header-scrolled" : ""}`}>
+    <header className="site-header">
       <div className="nav-inner page-wrap">
         <Link
           href="/"
@@ -72,7 +70,7 @@ export function SiteNav() {
           ))}
         </nav>
         <div className="nav-actions">
-          <ThemeToggle />
+          <ThemeToggle defaultLight />
           <Link className="button button-primary nav-cta" href="/orcamento">
             Conte seu projeto <ArrowUpRight size={15} />
           </Link>
@@ -105,7 +103,7 @@ export function SiteNav() {
           </button>
         </div>
         <nav aria-label="Navegação móvel">
-          {links.map(([label, href], index) => (
+          {mobileLinks.map(([label, href], index) => (
             <Link
               href={href}
               key={href}
@@ -129,7 +127,6 @@ export function SiteNav() {
         >
           Conte seu projeto <ArrowUpRight size={16} />
         </Link>
-        <p>Entender. Automatizar. Integrar. Desenvolver.</p>
       </dialog>
     </header>
   );

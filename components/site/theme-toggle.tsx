@@ -11,15 +11,19 @@ function subscribe(callback: () => void) {
     window.removeEventListener("vs-themechange", callback);
   };
 }
-function snapshot() {
-  return document.documentElement.dataset.theme === "light";
-}
-function serverSnapshot() {
-  return false;
-}
-
-export function ThemeToggle() {
-  const light = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
+export function ThemeToggle({
+  defaultLight = false,
+}: {
+  defaultLight?: boolean;
+}) {
+  const light = useSyncExternalStore(
+    subscribe,
+    () => {
+      const theme = document.documentElement.dataset.theme;
+      return theme ? theme === "light" : defaultLight;
+    },
+    () => defaultLight,
+  );
   function toggle() {
     const theme = light ? "dark" : "light";
     document.documentElement.dataset.theme = theme;

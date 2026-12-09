@@ -34,6 +34,7 @@ export function SiteFooter({
         </div>
         <div className="footer-column">
           <span className="footer-label">EXPLORAR</span>
+          <Link href="/#demonstracoes">Demonstrações</Link>
           <Link href="/solucoes">Soluções</Link>
           <Link href="/servicos">Serviços</Link>
           <Link href="/projetos">Projetos</Link>

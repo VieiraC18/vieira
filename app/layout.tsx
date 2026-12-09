@@ -81,7 +81,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{document.documentElement.dataset.theme=localStorage.getItem('vs-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}",
+              "try{const theme=localStorage.getItem('vs-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch{}",
           }}
         />
       </head>

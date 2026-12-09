@@ -88,7 +88,12 @@ test("Home, navegação e páginas públicas têm conteúdo, SEO e imagens váli
     expect(
       await page.locator('script[type="application/ld+json"]').count(),
     ).toBeGreaterThan(0);
-    await expect(page.locator("[data-nextjs-dialog]")).toHaveCount(0);
+    // The dependency advisory is independent of page rendering errors.
+    await expect(
+      page
+        .locator("[data-nextjs-dialog]")
+        .filter({ hasNotText: "Security Insight" }),
+    ).toHaveCount(0);
   }
   expect(errors).toEqual([]);
 });
@@ -110,7 +115,7 @@ for (const width of [320, 375, 430, 768, 1024, 1440, 1920, 2560]) {
       ).toBe(true);
       if (path === "/") {
         const pause = await page
-          .getByRole("button", { name: "Pausar animação" })
+          .getByRole("button", { name: "Reproduzir animação" })
           .boundingBox();
         expect(
           pause && pause.x + pause.width <= width,
@@ -144,6 +149,7 @@ test("Tema claro/escuro persiste e movimento pode ser pausado", async ({
   page,
 }, testInfo) => {
   await page.goto("/");
+  await page.getByRole("button", { name: "Ativar modo escuro" }).click();
   await page.getByRole("button", { name: "Ativar modo claro" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.reload();
@@ -153,7 +159,10 @@ test("Tema claro/escuro persiste e movimento pode ser pausado", async ({
     fullPage: true,
   });
   await page.getByRole("button", { name: "Pausar animação" }).click();
-  await expect(page.locator(".hero-flow")).toHaveClass(/motion-paused/);
+  await expect(page.locator(".demo-showcase")).toHaveAttribute(
+    "data-paused",
+    "true",
+  );
   await page.getByRole("button", { name: "Ativar modo escuro" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
@@ -297,10 +306,10 @@ test("Acessibilidade das páginas públicas nos dois temas", async ({
 }, testInfo) => {
   test.setTimeout(180_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const theme of ["dark", "light"]) {
+  for (const theme of ["light", "dark"]) {
     await page.goto("/");
-    if (theme === "light")
-      await page.getByRole("button", { name: "Ativar modo claro" }).click();
+    if (theme === "dark")
+      await page.getByRole("button", { name: "Ativar modo escuro" }).click();
     for (const path of [
       "/",
       "/servicos",

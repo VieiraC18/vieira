@@ -1,24 +1,19 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpRight,
   Braces,
   ChartNoAxesCombined,
   Database,
-  GitMerge,
-  Layers3,
   Network,
+  PanelsTopLeft,
   Sparkles,
   Workflow,
-  Zap,
 } from "lucide-react";
-import { HeroFlow } from "@/components/site/hero-flow";
-import { MethodTimeline } from "@/components/site/method-timeline";
+import { DemoShowcase } from "@/components/site/demo-showcase";
 import { ProblemSelector } from "@/components/site/problem-selector";
-import { Reveal } from "@/components/site/reveal";
-import { SectionHeading } from "@/components/site/section-heading";
-import { BrandIcon } from "@/components/brand/brand";
+import { IntegrationNetwork } from "@/components/site/integration-network";
 import {
   getContent,
   getPublicServices,
@@ -26,8 +21,20 @@ import {
 } from "@/lib/server/public";
 import { defaultContent } from "@/lib/server/defaults";
 import { pageMetadata } from "@/lib/seo";
+import styles from "./home.module.css";
 
+const editorialHero = {
+  eyebrow: "Desenvolvimento sob medida",
+  title: "Sites e sistemas que acompanham seu negócio.",
+  description:
+    "Criamos sites para conquistar clientes, sistemas para organizar a operação e automações para liberar tempo da sua equipe.",
+  primaryCta: "Conte seu projeto",
+  secondaryCta: "Veja as demonstrações",
+};
+
+const previousHero = defaultContent.hero as typeof editorialHero;
 const serviceIcons: Record<string, typeof Braces> = {
+  sites: PanelsTopLeft,
   software: Braces,
   "automacao-de-processos": Workflow,
   "automacao-de-dados": Database,
@@ -45,18 +52,13 @@ export async function generateMetadata() {
   });
 }
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ exemplo?: string }>;
+}) {
   const [hero, solutions, differentials, faq, services] = await Promise.all([
-    getContent(
-      "hero",
-      defaultContent.hero as {
-        eyebrow: string;
-        title: string;
-        description: string;
-        primaryCta: string;
-        secondaryCta: string;
-      },
-    ),
+    getContent("hero", editorialHero),
     getContent(
       "solutions",
       defaultContent.solutions as {
@@ -82,414 +84,243 @@ export default async function HomePage() {
     ),
     getPublicServices(),
   ]);
+
+  function heroText(field: keyof typeof editorialHero) {
+    return hero[field] === previousHero[field]
+      ? editorialHero[field]
+      : hero[field];
+  }
+
   const featured = services.filter((service) => service.featured).slice(0, 6);
-  const titleParts = hero.title.split("em soluções digitais.");
+  const customSecondary =
+    heroText("secondaryCta") !== editorialHero.secondaryCta;
+  const { exemplo } = await searchParams;
+  const example = typeof exemplo === "string" ? exemplo : undefined;
+
   return (
-    <>
-      <section className="hero-section">
-        <div className="hero-grid page-wrap">
-          <div className="hero-copy">
-            <div className="hero-kicker">
-              <span className="status-dot" /> {hero.eyebrow}
-            </div>
-            <h1>
-              {titleParts.length === 2 ? (
+    <div className={styles.home}>
+      <section className={styles.hero} aria-labelledby="home-title">
+        <div className={styles.wrap}>
+          <div className={styles.heroCopy}>
+            <span className={styles.heroLabel}>{heroText("eyebrow")}</span>
+            <h1 id="home-title">
+              {heroText("title") === editorialHero.title ? (
                 <>
-                  {titleParts[0]}
-                  <span>em soluções digitais.</span>
-                  {titleParts[1]}
+                  Sites e sistemas
+                  <br className={styles.heroBreak} /> que acompanham{" "}
+                  <em>seu negócio.</em>
                 </>
               ) : (
-                hero.title
+                heroText("title")
               )}
             </h1>
-            <p className="hero-description">{hero.description}</p>
-            <div className="hero-actions">
-              <Link
-                href="/orcamento"
-                className="button button-primary button-large"
-              >
-                {hero.primaryCta} <ArrowUpRight size={17} />
+            <p>{heroText("description")}</p>
+            <div className={styles.actions}>
+              <Link href="/orcamento" className={styles.primary}>
+                {heroText("primaryCta")} <ArrowUpRight size={17} />
               </Link>
               <Link
-                href="/solucoes"
-                className="button button-ghost button-large"
+                href={customSecondary ? "/solucoes" : "#demonstracoes"}
+                className={styles.heroLink}
               >
-                {hero.secondaryCta} <ArrowRight size={16} />
+                {heroText("secondaryCta")}{" "}
+                {customSecondary ? (
+                  <ArrowUpRight size={16} />
+                ) : (
+                  <ArrowDown size={16} />
+                )}
               </Link>
             </div>
-            <div className="hero-signals">
-              <span>
-                <i /> Sites e software sob medida
-              </span>
-              <span>
-                <i /> Automação e dados
-              </span>
-              <span>
-                <i /> Consultoria tecnológica
-              </span>
-            </div>
           </div>
-          <div className="hero-visual">
-            <div className="hero-visual-heading">
-              <span>DO SEU CENÁRIO À SOLUÇÃO</span>
-              <span className="hero-visual-tag">Sob medida</span>
-            </div>
-            <HeroFlow />
-            <div className="hero-visual-stages" aria-label="Nosso processo">
-              <span>
-                <b>01</b> Entender
-              </span>
-              <ArrowRight size={13} aria-hidden="true" />
-              <span>
-                <b>02</b> Construir
-              </span>
-              <ArrowRight size={13} aria-hidden="true" />
-              <span>
-                <b>03</b> Evoluir
-              </span>
-            </div>
-          </div>
-        </div>
-        <a className="hero-scroll" href="#problema">
-          <span>Role para explorar</span>
-          <ArrowDown size={15} />
-        </a>
-        <div className="hero-bottom-line" />
-      </section>
-
-      <section className="section section-problem" id="problema">
-        <div className="page-wrap">
-          <div className="problem-intro">
-            <Reveal>
-              <span className="eyebrow">A TECNOLOGIA VEM DEPOIS</span>
-              <h2>Você não precisa saber qual tecnologia precisa.</h2>
-            </Reveal>
-            <Reveal delay={90}>
-              <p>
-                Explique o problema. Nós entendemos o cenário, mapeamos o
-                processo e encontramos uma solução que faça sentido para o
-                trabalho real.
-              </p>
-              <Link href="/consultoria" className="text-link">
-                Como funciona o diagnóstico <ArrowUpRight size={15} />
-              </Link>
-            </Reveal>
-          </div>
-          <Reveal className="problem-map" delay={120}>
-            <div className="problem-pain-list">
-              <span className="map-label">O QUE ATRAPALHA</span>
-              <span>Retrabalho</span>
-              <span>Planilhas isoladas</span>
-              <span>Dados espalhados</span>
-              <span>Sistemas desconectados</span>
-            </div>
-            <div className="map-center">
-              <span className="map-line map-line-left" />
-              <div className="map-brand">
-                <BrandIcon size={55} />
-              </div>
-              <strong>
-                VIEIRA
-                <br />
-                SYSTEMS
-              </strong>
-              <span className="map-line map-line-right" />
-            </div>
-            <div className="problem-result-list">
-              <span className="map-label">O QUE PODE MUDAR</span>
-              <span>Automação</span>
-              <span>Integração</span>
-              <span>Software</span>
-              <span>Decisões com dados</span>
-            </div>
-            <div className="map-caption">
-              Entender antes de desenvolver. Construir para melhorar o que
-              acontece todos os dias.
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section section-explorer" id="solucoes">
-        <div className="page-wrap">
-          <Reveal>
-            <SectionHeading
-              eyebrow="COMECE PELO QUE PRECISA MELHORAR"
-              title={solutions.title}
-              description={solutions.description}
+          <figure className={styles.product}>
+            <Image
+              src="/showcase/estudio-produto.webp"
+              alt="Painel de indicadores em um monitor e lista de ordens de serviço em um celular"
+              width={1350}
+              height={780}
+              sizes="(max-width: 750px) 94vw, 1120px"
+              loading="eager"
+              fetchPriority="high"
+              className={styles.cover}
             />
-          </Reveal>
-          <Reveal delay={80}>
-            <ProblemSelector items={solutions.items} />
-          </Reveal>
+          </figure>
         </div>
       </section>
 
-      <section className="section section-services" id="servicos">
-        <div className="page-wrap">
-          <Reveal>
-            <div className="section-top-row">
-              <SectionHeading
-                eyebrow="CAPACIDADES QUE TRABALHAM JUNTAS"
-                title="Uma solução pode combinar várias disciplinas."
-                description="Software, processos e dados conectados ao que sua empresa precisa fazer melhor."
-              />
-              <Link
-                href="/servicos"
-                className="button button-outline section-top-cta"
-              >
-                Ver todos os serviços <ArrowRight size={16} />
+      <section
+        className={styles.section}
+        id="demonstracoes"
+        aria-labelledby="demo-title"
+      >
+        <div className={styles.wrap}>
+          <div className={styles.sectionIntro}>
+            <div>
+              <span className={styles.label}>Demonstrações interativas</span>
+              <h2 id="demo-title">
+                Veja o que podemos
+                <br /> criar para sua empresa.
+              </h2>
+            </div>
+            <p>
+              Escolha um exemplo e acompanhe cada etapa. As demonstrações usam
+              dados fictícios.
+            </p>
+          </div>
+          <DemoShowcase key={example} example={example} />
+        </div>
+      </section>
+
+      <section
+        id="integracoes"
+        className={styles.caseSection}
+        aria-labelledby="case-title"
+      >
+        <div className={styles.wrap}>
+          <div className={styles.caseCopy}>
+            <span className={styles.label}>Integrações sob medida</span>
+            <h2 id="case-title">
+              Dados, automação e IA.
+              <br /> Tudo conectado.
+            </h2>
+            <p>
+              Conectamos o que sua empresa já usa para que os dados certos
+              cheguem a quem precisa e as tarefas repetitivas rodem sozinhas.
+            </p>
+          </div>
+          <figure className={styles.caseImage}>
+            <IntegrationNetwork />
+            <figcaption className={styles.caseCaption}>
+              <p>
+                Na nossa plataforma, cada pedido enviado pelo site chega direto
+                ao painel da equipe.
+              </p>
+              <Link href="/projetos" className={styles.inlineLink}>
+                Conheça a plataforma <ArrowUpRight size={17} />
+              </Link>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {featured.length > 0 && (
+        <section
+          className={styles.section}
+          id="servicos"
+          aria-labelledby="service-title"
+        >
+          <div className={styles.wrap}>
+            <div className={styles.sectionIntro}>
+              <div>
+                <span className={styles.label}>Serviços</span>
+                <h2 id="service-title">
+                  Do primeiro site à operação integrada.
+                </h2>
+              </div>
+              <Link href="/servicos" className={styles.inlineLink}>
+                Ver todos os serviços <ArrowUpRight size={17} />
               </Link>
             </div>
-          </Reveal>
-          <div className="discipline-grid">
-            {featured.map((service, index) => {
-              const ServiceIcon = serviceIcons[service.slug] ?? Braces;
-              return (
-                <Reveal key={service.id} delay={index * 45}>
+            <div className={styles.services}>
+              {featured.map((service) => {
+                const Icon = serviceIcons[service.slug] ?? Braces;
+                return (
                   <Link
+                    key={service.id}
                     href={`/servicos/${service.slug}`}
-                    className="discipline-card"
+                    className={styles.service}
                   >
-                    <div className="discipline-top">
-                      <span className="discipline-symbol" aria-hidden="true">
-                        <ServiceIcon size={22} strokeWidth={1.5} />
-                      </span>
-                      <span className="discipline-index">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    </div>
+                    <span>
+                      <Icon strokeWidth={1.6} size={22} />
+                      <ArrowUpRight size={17} />
+                    </span>
                     <h3>{service.name}</h3>
                     <p>{service.summary}</p>
-                    <span className="discipline-link">
-                      Explorar <ArrowUpRight size={14} />
-                    </span>
-                    <span className="discipline-glow" />
                   </Link>
-                </Reveal>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
+        </section>
+      )}
+
+      <section
+        className={`${styles.section} ${styles.explorer}`}
+        id="solucoes"
+        aria-labelledby="solutions-title"
+      >
+        <div className={styles.wrap}>
+          <div className={styles.sectionIntro}>
+            <div>
+              <span className={styles.label}>Soluções</span>
+              <h2 id="solutions-title">{solutions.title}</h2>
+            </div>
+            <p>{solutions.description}</p>
+          </div>
+          <ProblemSelector items={solutions.items} />
         </div>
       </section>
 
-      <section className="section section-spreadsheet" id="automacao">
-        <div className="page-wrap spreadsheet-layout">
-          <Reveal className="spreadsheet-copy">
-            <span className="eyebrow">
-              A EVOLUÇÃO PODE COMEÇAR DO QUE JÁ EXISTE
-            </span>
-            <h2>Planilhas também podem fazer parte de um processo melhor.</h2>
-            <p>
-              Nem todo processo precisa abandonar as ferramentas atuais. Muitas
-              vezes podemos integrar, automatizar e melhorar o que já funciona.
-            </p>
-            <Link href="/dados" className="text-link">
-              Entenda automação de dados <ArrowUpRight size={15} />
-            </Link>
-          </Reveal>
-          <Reveal className="spreadsheet-flow" delay={100}>
-            <div className="flow-column flow-before">
-              <span className="flow-column-title">ANTES · ETAPAS MANUAIS</span>
-              <span>
-                <i className="file-mini">X</i> Excel
-              </span>
-              <b>↓</b>
-              <span>Conferência manual</span>
-              <b>↓</b>
-              <span>E-mail</span>
-              <b>↓</b>
-              <span>Outra planilha</span>
-              <b>↓</b>
-              <span>Relatório manual</span>
-            </div>
-            <div className="flow-bridge">
-              <span className="bridge-line" />
+      {differentials.items.length > 0 && (
+        <section
+          className={styles.section}
+          id="diferenciais"
+          aria-labelledby="approach-title"
+        >
+          <div className={styles.wrap}>
+            <div className={styles.sectionIntro}>
               <div>
-                <BrandIcon size={40} />
+                <span className={styles.label}>Como trabalhamos</span>
+                <h2 id="approach-title">{differentials.title}</h2>
               </div>
-              <span className="bridge-line" />
+              <p>{differentials.description}</p>
             </div>
-            <div className="flow-column flow-after">
-              <span className="flow-column-title">
-                DEPOIS · FLUXO CONECTADO
-              </span>
-              <span>
-                <Braces size={16} /> Sistema
-              </span>
-              <b>↓</b>
-              <span>
-                <Database size={16} /> Banco organizado
-              </span>
-              <b>↓</b>
-              <span>
-                <Zap size={16} /> Automação
-              </span>
-              <b>↓</b>
-              <span>
-                <ChartNoAxesCombined size={16} /> Dashboard
-              </span>
-              <b>↓</b>
-              <span>
-                <Workflow size={16} /> Notificação
-              </span>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section section-method">
-        <div className="page-wrap">
-          <Reveal>
-            <SectionHeading
-              eyebrow="DO PRIMEIRO ENTENDIMENTO À EVOLUÇÃO"
-              title="Um processo claro para uma solução que funciona."
-              description="Cada etapa reduz incertezas e aproxima a tecnologia da rotina de quem vai usar."
-              align="center"
-            />
-          </Reveal>
-          <MethodTimeline />
-          <div className="method-bottom">
-            <span>
-              <Layers3 size={17} /> Visão de processo antes de código
-            </span>
-            <span>
-              <GitMerge size={17} /> Integração pensada desde o desenho
-            </span>
-            <span>
-              <Zap size={17} /> Evolução acompanhada
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-case">
-        <div className="page-wrap">
-          <Reveal>
-            <div className="case-panel">
-              <div className="case-orb">
-                <BrandIcon size={130} />
-                <span className="case-orb-ring" />
-                <span className="case-orb-ring case-orb-ring-two" />
-              </div>
-              <div className="case-copy">
-                <span className="eyebrow">
-                  DEMONSTRAÇÃO TÉCNICA · VIEIRA SYSTEMS
-                </span>
-                <h2>Uma plataforma que mostra o trabalho de ponta a ponta.</h2>
-                <p>
-                  Este projeto reúne presença institucional, captação
-                  estruturada e uma base administrativa para acompanhar
-                  oportunidades. Um exemplo prático de como software e processo
-                  podem trabalhar juntos.
-                </p>
-                <Link href="/projetos" className="button button-outline">
-                  Explorar projetos <ArrowRight size={16} />
-                </Link>
-              </div>
-              <div className="case-aside">
-                <span>
-                  <i /> Site institucional
-                </span>
-                <span>
-                  <i /> Wizard de orçamento
-                </span>
-                <span>
-                  <i /> Mini CRM integrado
-                </span>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section section-differences" id="diferenciais">
-        <div className="page-wrap">
-          <Reveal>
-            <SectionHeading
-              eyebrow="COMO PENSAMOS CADA ENTREGA"
-              title={differentials.title}
-              description={differentials.description}
-            />
-          </Reveal>
-          <div className="difference-grid">
-            {differentials.items.map(({ title, description }, index) => (
-              <Reveal key={title} delay={index * 35}>
-                <article>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
+            <div className={styles.differences}>
+              {differentials.items.map(({ title, description }) => (
+                <article key={title}>
                   <h3>{title}</h3>
                   <p>{description}</p>
                 </article>
-              </Reveal>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
       {faq.items.length > 0 && (
-        <section className="section section-faq" id="faq">
-          <div className="page-wrap faq-layout">
-            <Reveal>
-              <SectionHeading
-                eyebrow="UMA CONVERSA MAIS CLARA"
-                title={faq.title}
-                description="Algumas respostas para ajudar a dar o primeiro passo."
-              />
-            </Reveal>
-            <div>
-              {faq.items.map((item) => (
-                <details className="faq-item" key={item.question}>
+        <section className={styles.faq} id="faq" aria-labelledby="faq-title">
+          <div className={`${styles.wrap} ${styles.faqLayout}`}>
+            <h2 id="faq-title">{faq.title}</h2>
+            <div className={styles.questions}>
+              {faq.items.map(({ question, answer }) => (
+                <details key={question}>
                   <summary>
-                    {item.question}
+                    {question}
                     <span aria-hidden="true">+</span>
                   </summary>
-                  <p>{item.answer}</p>
+                  <p>{answer}</p>
                 </details>
               ))}
             </div>
           </div>
         </section>
       )}
-      <section className="section section-cta">
-        <div className="page-wrap">
-          <Reveal>
-            <div className="final-cta">
-              <div className="final-cta-icon">
-                <BrandIcon size={58} />
-              </div>
-              <span className="eyebrow">
-                O PRÓXIMO PASSO COMEÇA COM UMA CONVERSA
-              </span>
-              <h2>
-                Existe algum processo na sua empresa que poderia funcionar
-                melhor?
-              </h2>
-              <p>
-                Conte como ele funciona hoje. A VIEIRA SYSTEMS pode analisar seu
-                cenário e identificar oportunidades de automação, integração ou
-                desenvolvimento.
-              </p>
-              <div className="final-cta-actions">
-                <Link
-                  href="/orcamento"
-                  className="button button-primary button-large"
-                >
-                  Analisar meu processo <ArrowUpRight size={17} />
-                </Link>
-                <Link
-                  href="/contato"
-                  className="button button-ghost button-large"
-                >
-                  Falar com a VIEIRA SYSTEMS <ArrowRight size={16} />
-                </Link>
-              </div>
-              <span className="cta-note">
-                Você descreve o cenário. Nós ajudamos a encontrar o caminho.
-              </span>
-            </div>
-          </Reveal>
+
+      <section className={styles.finish} aria-labelledby="contact-title">
+        <div className={`${styles.wrap} ${styles.finishInner}`}>
+          <div>
+            <h2 id="contact-title">
+              Como seria uma solução para a sua empresa?
+            </h2>
+            <p>
+              Conte o que você precisa. Podemos marcar uma conversa e apresentar
+              uma prévia do que faria sentido para o seu projeto.
+            </p>
+          </div>
+          <Link href="/orcamento" className={styles.primary}>
+            Conte seu projeto <ArrowUpRight size={17} />
+          </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }

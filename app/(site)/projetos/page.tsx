@@ -46,6 +46,9 @@ export default async function ProjectsPage() {
             Cada projeto conta a história do cenário, das escolhas e da solução
             construída.
           </p>
+          <Link href="/#demonstracoes" className="text-link">
+            Explorar demonstrações interativas <ArrowUpRight size={16} />
+          </Link>
         </div>
       </section>
       <section className="section projects-section">
