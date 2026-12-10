@@ -226,7 +226,16 @@
   border: 1px solid var(--line-strong);
   border-radius: 7px;
   background: var(--editorial-panel);
-  animation: arrive 380ms var(--ease-premium) both;
+  animation: form-arrive 380ms var(--ease-premium) both;
+}
+
+@keyframes form-arrive {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 .siteForm svg {
   color: var(--demo-accent);

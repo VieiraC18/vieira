@@ -5,10 +5,16 @@ import { ArrowRight, Check, ClipboardList, Wrench } from "lucide-react";
 import styles from "./oficina-preview.module.css";
 import { recordConversion } from "@/lib/conversion-events";
 const status = ["Aguardando", "Em execução", "Pronta para entrega"];
-export function OficinaPreview() {
+export function OficinaPreview({ compact = false }: { compact?: boolean }) {
   const [step, setStep] = useState(0);
   return (
-    <div className={styles.preview} aria-label="Demonstração Oficina Norte">
+    <div
+      className={
+        compact ? `${styles.preview} ${styles.compact}` : styles.preview
+      }
+      role="group"
+      aria-label="Demonstração Oficina Norte"
+    >
       <div className={styles.bar}>
         <Wrench size={16} />
         <strong>Oficina Norte</strong>

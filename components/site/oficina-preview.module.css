@@ -118,3 +118,56 @@
 .order details p {
   margin: 8px 0 0;
 }
+
+.compact {
+  border-color: var(--editorial-line);
+  box-shadow:
+    0 26px 68px #081e5c38,
+    0 0 0 5px #d5e5ff42;
+}
+
+.compact .bar {
+  min-height: 50px;
+  padding: 12px 15px;
+}
+
+.compact .content {
+  padding: clamp(12px, 1.6vw, 22px);
+}
+
+.compact .order {
+  margin-top: 10px;
+  padding: clamp(12px, 1.2vw, 18px);
+}
+
+.compact .order p {
+  margin-bottom: 10px;
+}
+
+.compact .order details {
+  margin-bottom: 12px;
+}
+
+.compact .actions {
+  gap: 0 14px;
+  margin-top: 12px;
+}
+
+.compact .actions button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 420px) {
+  .compact .bar {
+    min-height: 44px;
+    padding-block: 8px;
+  }
+
+  .compact .order {
+    margin-top: 8px;
+  }
+
+  .compact .actions {
+    margin-top: 8px;
+  }
+}

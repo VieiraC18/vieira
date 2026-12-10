@@ -1,5 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  BarChart3,
+  Check,
+  FileSpreadsheet,
+  Globe2,
+  Workflow,
+  Wrench,
+} from "lucide-react";
 import { DemoShowcase } from "@/components/site/demo-showcase";
 import { ProblemSelector } from "@/components/site/problem-selector";
 import { IntegrationNetwork } from "@/components/site/integration-network";
@@ -19,6 +29,28 @@ const editorialHero = {
 };
 
 const previousHero = defaultContent.hero as typeof editorialHero;
+
+const services = [
+  {
+    title: "Sites e sistemas",
+    description:
+      "Receba pedidos e organize a operação em ferramentas feitas para sua empresa.",
+    href: "/servicos",
+    icon: Globe2,
+  },
+  {
+    title: "Automação e integrações",
+    description: "Conecte as ferramentas e reduza tarefas repetitivas.",
+    href: "/automacao",
+    icon: Workflow,
+  },
+  {
+    title: "Dados e IA",
+    description: "Acompanhe indicadores e encontre informações para decidir.",
+    href: "/dados",
+    icon: BarChart3,
+  },
+];
 export async function generateMetadata() {
   const settings = await getPublicSettings();
   return pageMetadata({
@@ -75,6 +107,16 @@ export default async function HomePage({
     <div className={styles.home}>
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={`${styles.wrap} ${styles.heroLayout}`}>
+          <div className={styles.heroArtwork} aria-hidden="true">
+            <Image
+              src="/showcase/estrutura-cobalto.webp"
+              alt=""
+              fill
+              sizes="(max-width: 800px) 100vw, 67vw"
+              fetchPriority="high"
+              loading="eager"
+            />
+          </div>
           <div className={styles.heroCopy}>
             <span className={styles.heroLabel}>{heroText("eyebrow")}</span>
             <h1 id="home-title">
@@ -87,7 +129,7 @@ export default async function HomePage({
                 heroText("title")
               )}
             </h1>
-            <p>{heroText("description")}</p>
+            <p className={styles.heroDescription}>{heroText("description")}</p>
             <div className={styles.actions}>
               <Link href="/orcamento" className={styles.primary}>
                 {heroText("primaryCta")} <ArrowUpRight size={17} />
@@ -105,22 +147,122 @@ export default async function HomePage({
               </Link>
             </div>
           </div>
-          <OficinaPreview />
+          <div className={styles.heroProduct}>
+            <OficinaPreview compact />
+          </div>
         </div>
       </section>
 
       <section
-        className={styles.section}
+        className={`${styles.section} ${styles.work}`}
+        id="projetos-em-destaque"
+        aria-labelledby="work-title"
+      >
+        <div className={styles.wrap}>
+          <div className={styles.sectionIntro}>
+            <div>
+              <span className={styles.label}>Projetos em destaque</span>
+              <h2 id="work-title">Da ideia à tela.</h2>
+            </div>
+            <Link href="/projetos" className={styles.inlineLink}>
+              Ver portfólio <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <div className={styles.workGrid}>
+            <Link
+              href="/?exemplo=sites#demonstracoes"
+              className={`${styles.workCard} ${styles.workFeature}`}
+            >
+              <div className={styles.workVisual}>
+                <Image
+                  src="/showcase/casa-linha.webp"
+                  alt=""
+                  fill
+                  sizes="(max-width: 720px) 92vw, (max-width: 1290px) 53vw, 694px"
+                />
+              </div>
+              <div className={styles.workMeta}>
+                <div>
+                  <span>Site sob medida · Demonstração</span>
+                  <h3>Casa Linha</h3>
+                  <p>
+                    Um portfólio de arquitetura que recebe pedidos de orçamento.
+                  </p>
+                </div>
+                <span className={styles.workArrow} aria-hidden="true">
+                  <ArrowUpRight size={20} />
+                </span>
+              </div>
+            </Link>
+            <Link
+              href="/?exemplo=sistemas#demonstracoes"
+              className={styles.workCard}
+            >
+              <div
+                className={`${styles.workVisual} ${styles.orderVisual}`}
+                aria-hidden="true"
+              >
+                <div className={styles.orderSample}>
+                  <Wrench size={16} /> <strong>OS #0182</strong>
+                  <span>
+                    <Check size={13} /> Pronta para entrega
+                  </span>
+                </div>
+              </div>
+              <div className={styles.workMeta}>
+                <div>
+                  <span>Sistema sob medida · Demonstração</span>
+                  <h3>Oficina Norte</h3>
+                  <p>Do histórico do veículo à ordem de serviço em PDF.</p>
+                </div>
+                <span className={styles.workArrow} aria-hidden="true">
+                  <ArrowUpRight size={20} />
+                </span>
+              </div>
+            </Link>
+            <Link
+              href="/?exemplo=dados#demonstracoes"
+              className={styles.workCard}
+            >
+              <div
+                className={`${styles.workVisual} ${styles.reportVisual}`}
+                aria-hidden="true"
+              >
+                <div className={styles.reportSample}>
+                  <FileSpreadsheet size={17} /> <strong>relatorio.xlsx</strong>
+                  <div className={styles.reportBars}>
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </div>
+                </div>
+              </div>
+              <div className={styles.workMeta}>
+                <div>
+                  <span>Dados e automação · Demonstração</span>
+                  <h3>Relatórios em um painel</h3>
+                  <p>Do arquivo recebido ao indicador atualizado.</p>
+                </div>
+                <span className={styles.workArrow} aria-hidden="true">
+                  <ArrowUpRight size={20} />
+                </span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className={`${styles.section} ${styles.demoSection}`}
         id="demonstracoes"
         aria-labelledby="demo-title"
       >
         <div className={styles.wrap}>
           <div className={styles.sectionIntro}>
             <div>
-              <span className={styles.label}>Demonstrações interativas</span>
-              <h2 id="demo-title">
-                Veja o que podemos criar para sua empresa.
-              </h2>
+              <h2 id="demo-title">Experimente antes de conversar.</h2>
             </div>
             <p>
               Escolha um exemplo e acompanhe cada etapa. As demonstrações usam
@@ -139,15 +281,15 @@ export default async function HomePage({
         <div className={`${styles.wrap} ${styles.caseLayout}`}>
           <div className={styles.caseCopy}>
             <span className={styles.label}>Integrações sob medida</span>
-            <h2 id="case-title">Dados, automação e IA. Tudo conectado.</h2>
+            <h2 id="case-title">Um pedido. Quatro etapas conectadas.</h2>
             <p>
               Conectamos o que sua empresa já usa para que os dados certos
               cheguem a quem precisa e as tarefas repetitivas rodem sozinhas.
             </p>
           </div>
-          <figure className={styles.caseImage}>
+          <div className={styles.caseImage}>
             <IntegrationNetwork />
-            <figcaption className={styles.caseCaption}>
+            <div className={styles.caseCaption}>
               <p>
                 Na nossa plataforma, cada pedido enviado pelo site chega direto
                 ao painel da equipe.
@@ -158,8 +300,8 @@ export default async function HomePage({
               >
                 Ver como o site recebe pedidos <ArrowUpRight size={17} />
               </Link>
-            </figcaption>
-          </figure>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -181,29 +323,16 @@ export default async function HomePage({
             </Link>
           </div>
           <div className={styles.services}>
-            {[
-              [
-                "Sites e sistemas",
-                "Receba pedidos e organize a operação em ferramentas feitas para sua empresa.",
-                "/servicos",
-              ],
-              [
-                "Automação e integrações",
-                "Conecte as ferramentas e reduza tarefas repetitivas.",
-                "/automacao",
-              ],
-              [
-                "Dados e IA",
-                "Acompanhe indicadores e encontre informações para decidir.",
-                "/dados",
-              ],
-            ].map(([title, description, href]) => (
+            {services.map(({ title, description, href, icon: Icon }) => (
               <Link key={href} href={href} className={styles.service}>
-                <span>
-                  <ArrowUpRight size={19} />
+                <span className={styles.serviceIcon}>
+                  <Icon size={21} />
                 </span>
-                <h3>{title}</h3>
-                <p>{description}</p>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+                <ArrowUpRight className={styles.serviceArrow} size={19} />
               </Link>
             ))}
           </div>
