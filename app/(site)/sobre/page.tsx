@@ -39,6 +39,12 @@ export default async function AboutPage() {
           <span className="eyebrow">SOBRE A VIEIRA SYSTEMS</span>
           <h1>{content.title}</h1>
           <p>{content.description}</p>
+          <p>
+            Sou Caio Vieira, responsável pela Vieira Systems. Antes de
+            desenvolver ou automatizar, procuro entender como a equipe trabalha,
+            quais informações utiliza e onde surgem as dificuldades. A partir
+            desse mapeamento, desenho uma solução adequada à rotina da empresa.
+          </p>
           <BrandLogo />
         </div>
       </section>

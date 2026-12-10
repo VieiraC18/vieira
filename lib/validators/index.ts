@@ -69,19 +69,28 @@ export const leadSchema = z
   .object({
     name: z.string().trim().min(2).max(120),
     company: short.default(""),
-    email: z.string().trim().toLowerCase().email().max(254),
+    email: z.union([
+      z.string().trim().toLowerCase().email().max(254),
+      z.literal(""),
+    ]),
     whatsapp: z
       .string()
       .trim()
       .transform((v) => v.replace(/[^\d+]/g, ""))
       .refine(
-        (v) => /^\+?\d{10,15}$/.test(v),
+        (v) => !v || /^\+?\d{10,15}$/.test(v),
         "Informe um telefone válido com DDD.",
       ),
     needs: z.array(z.string().trim().min(2).max(120)).min(1).max(15),
     problem: z.string().trim().min(12).max(8000),
-    currentProcess: z.string().trim().min(10).max(8000),
-    manualWork: z.enum(["Sim", "Não", "Parcialmente", "Não sei"]),
+    currentProcess: z.string().trim().max(8000),
+    manualWork: z.enum([
+      "Sim",
+      "Não",
+      "Parcialmente",
+      "Não sei",
+      "Não informado",
+    ]),
     usesSpreadsheets: z.boolean(),
     hasSystem: z.boolean(),
     features: z.array(z.string().trim().min(1).max(100)).max(30).default([]),
@@ -90,6 +99,7 @@ export const leadSchema = z
       "Quero começar em breve",
       "Prioritário",
       "Urgente",
+      "",
     ]),
     budget: short.default(""),
     source: z.string().trim().max(500).default("direct"),
@@ -104,7 +114,11 @@ export const leadSchema = z
     idempotencyKey: uuidSchema,
     website: z.string().max(0).optional(),
   })
-  .strict();
+  .strict()
+  .refine((value) => Boolean(value.email || value.whatsapp), {
+    message: "Informe WhatsApp ou e-mail para receber retorno.",
+    path: ["email"],
+  });
 export function normalizeLead(
   input: Record<string, unknown>,
   key: string | null,

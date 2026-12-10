@@ -116,7 +116,11 @@ export function LeadsList() {
                           >
                             {lead.name}
                           </Link>
-                          <small>{lead.company || lead.email}</small>
+                          <small>
+                            {lead.company ||
+                              lead.email ||
+                              "Contato por WhatsApp"}
+                          </small>
                         </td>
                         <td>
                           {lead.needs?.slice(0, 2).join(", ") ||
@@ -286,21 +290,25 @@ export function LeadDetail({
               <div>
                 <h3>Usa planilhas</h3>
                 <p>
-                  {lead.usesSpreadsheets === true
-                    ? "Sim"
-                    : lead.usesSpreadsheets === false
-                      ? "Não"
-                      : "Não informado"}
+                  {lead.manualWork === "Não informado"
+                    ? "Não informado"
+                    : lead.usesSpreadsheets === true
+                      ? "Sim"
+                      : lead.usesSpreadsheets === false
+                        ? "Não"
+                        : "Não informado"}
                 </p>
               </div>
               <div>
                 <h3>Possui sistema</h3>
                 <p>
-                  {lead.hasSystem === true
-                    ? "Sim"
-                    : lead.hasSystem === false
-                      ? "Não"
-                      : "Não informado"}
+                  {lead.manualWork === "Não informado"
+                    ? "Não informado"
+                    : lead.hasSystem === true
+                      ? "Sim"
+                      : lead.hasSystem === false
+                        ? "Não"
+                        : "Não informado"}
                 </p>
               </div>
             </div>
@@ -384,10 +392,12 @@ export function LeadDetail({
                 <Building2 size={17} />
                 <span>{lead.company || "Empresa não informada"}</span>
               </p>
-              <a href={`mailto:${lead.email}`}>
-                <Mail size={17} />
-                <span>{lead.email}</span>
-              </a>
+              {lead.email && (
+                <a href={`mailto:${lead.email}`}>
+                  <Mail size={17} />
+                  <span>{lead.email}</span>
+                </a>
+              )}
               {lead.whatsapp && (
                 <a
                   href={`https://wa.me/${whatsapp}`}

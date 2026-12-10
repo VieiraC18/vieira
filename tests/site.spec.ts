@@ -23,43 +23,17 @@ async function contact(page: Page, email: string) {
   await page
     .getByLabel("Nome", { exact: false })
     .fill("Contato de teste do navegador");
-  await page.getByLabel("Empresa", { exact: true }).fill("Verificação local");
-  await page.getByLabel("WhatsApp", { exact: false }).fill("11988887777");
   await page.getByLabel("E-mail", { exact: false }).fill(email);
+  await page.getByLabel("Autorizo o uso").check();
 }
 async function advance(page: Page) {
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
 }
-async function remainingSteps(page: Page) {
-  await advance(page);
+async function describeProject(page: Page) {
   await page
-    .getByRole("textbox", { name: /O problema/ })
+    .locator("#problem")
     .fill("Consolidar os relatórios enviados em planilhas todas as semanas.");
   await advance(page);
-  await page
-    .getByRole("textbox", { name: /Processo atual/ })
-    .fill("Cada área envia uma planilha e alguém faz a conferência manual.");
-  await advance(page);
-  await page
-    .getByRole("group", { name: "Existe trabalho manual?" })
-    .getByRole("button", { name: "Sim", exact: true })
-    .click();
-  await page
-    .getByRole("group", { name: "A equipe usa planilhas?" })
-    .getByRole("button", { name: "Sim", exact: true })
-    .click();
-  await page
-    .getByRole("group", { name: "Já existe algum sistema?" })
-    .getByRole("button", { name: "Não", exact: true })
-    .click();
-  await advance(page);
-  await page.getByRole("button", { name: "Dashboard", exact: true }).click();
-  await page.getByRole("button", { name: "Integração", exact: true }).click();
-  await advance(page);
-  await page
-    .getByRole("button", { name: "Quero começar em breve", exact: true })
-    .click();
-  await page.getByLabel("Autorizo o tratamento").check();
 }
 
 test("Home, navegação e páginas públicas têm conteúdo, SEO e imagens válidas", async ({
@@ -188,22 +162,15 @@ test("Orçamento valida campos, pré-seleciona necessidade e persiste lead com U
     await page.goto(
       "/?utm_source=playwright&utm_medium=qa&utm_campaign=fluxo-completo",
     );
-    await page
-      .getByRole("button", { name: "Quero desenvolver um SaaS" })
-      .click();
-    await page.getByRole("link", { name: "Explorar solução" }).click();
+    await page.goto("/orcamento?necessidade=Sistema&exemplo=oficina");
     await advance(page);
-    await expect(page.getByText("Informe seu nome completo.")).toBeVisible();
-    await contact(page, email);
-    await advance(page);
+    await expect(page.getByText(/Conte um pouco mais/)).toBeVisible();
+    await expect(page.locator("#problem")).toBeFocused();
+    await describeProject(page);
     await expect(
-      page.getByRole("button", { name: "SaaS", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-    await remainingSteps(page);
-    await page
-      .getByText("Revisar informações do pedido", { exact: true })
-      .click();
-    await expect(page.locator(".quote-review")).toContainText(email);
+      page.getByText(/Você veio da demo Oficina Norte/),
+    ).toBeVisible();
+    await contact(page, email);
     await page
       .getByRole("button", { name: "Enviar pedido", exact: true })
       .click();
@@ -218,7 +185,7 @@ test("Orçamento valida campos, pré-seleciona necessidade e persiste lead com U
     expect(list.total).toBe(1);
     leadId = list.items[0].id;
     const detail = await (await api.get(`/api/admin/leads/${leadId}`)).json();
-    expect(detail.lead.needs).toEqual(["SaaS"]);
+    expect(detail.lead.needs).toEqual(["Sistema"]);
     expect(detail.lead.utmSource).toBe("playwright");
     expect(detail.lead.utmCampaign).toBe("fluxo-completo");
     expect(detail.lead.source).toBe("/");
@@ -233,9 +200,8 @@ test("Wizard mostra erro de rede e permite tentar de novo", async ({
   page,
 }) => {
   await page.goto("/orcamento?necessidade=Sistema");
-  await contact(page, `retry-${randomUUID()}@example.test`);
-  await advance(page);
-  await remainingSteps(page);
+  await describeProject(page);
+  await contact(page, "retry-" + randomUUID() + "@example.test");
   await page.route("**/api/leads", (route) =>
     route.fulfill({
       status: 503,
@@ -246,9 +212,7 @@ test("Wizard mostra erro de rede e permite tentar de novo", async ({
   await page
     .getByRole("button", { name: "Enviar pedido", exact: true })
     .click();
-  await expect(page.locator(".wizard-error")).toContainText(
-    "temporariamente indisponível",
-  );
+  await expect(page.locator(".wizard-error")).toContainText("Indisponível");
   await expect(
     page.getByRole("button", { name: "Enviar pedido", exact: true }),
   ).toBeEnabled();
@@ -333,7 +297,7 @@ test("Acessibilidade das páginas públicas nos dois temas", async ({
   }
 });
 
-test("Consentimento permite e revoga analytics; WhatsApp abre somente após salvar", async ({
+test("Consentimento permite e revoga analytics; WhatsApp é uma alternativa direta", async ({
   page,
   playwright,
   baseURL,
@@ -408,13 +372,11 @@ test("Consentimento permite e revoga analytics; WhatsApp abre somente após salv
     );
 
     await page.goto("/orcamento?necessidade=Automação%20de%20dados");
-    await contact(page, `whatsapp-${randomUUID()}@example.test`);
-    await advance(page);
-    await remainingSteps(page);
-    await page
-      .getByLabel("Preferência de investimento", { exact: false })
-      .selectOption("A definir após diagnóstico");
-    const popupPromise = page.waitForEvent("popup");
+    await expect(
+      page.getByRole("link", { name: "Fale pelo WhatsApp" }),
+    ).toHaveAttribute("href", "https://wa.me/5511999999999");
+    await describeProject(page);
+    await contact(page, "whatsapp-" + randomUUID() + "@example.test");
     const saved = page.waitForResponse(
       (response) =>
         response.url().endsWith("/api/leads") &&
@@ -423,18 +385,14 @@ test("Consentimento permite e revoga analytics; WhatsApp abre somente após salv
     await page
       .getByRole("button", { name: "Enviar pedido", exact: true })
       .click();
-    const popup = await popupPromise;
     const response = await saved;
     expect(response.status()).toBe(201);
     leadId = (await response.json()).id;
-    await expect(popup).toHaveURL(/^https:\/\/wa\.me\/5511999999999\?text=/);
     await expect(
-      page.getByRole("link", { name: "Continuar no WhatsApp" }),
-    ).toHaveAttribute("href", /^https:\/\/wa\.me\//);
-    expect(decodeURIComponent(popup.url())).toContain(
-      "Consolidar os relatórios",
-    );
-    await popup.close();
+      page.getByRole("heading", {
+        name: "Obrigado por compartilhar seu cenário.",
+      }),
+    ).toBeVisible();
   } finally {
     if (leadId) await api.delete(`/api/admin/leads/${leadId}`);
     await api.put("/api/admin/settings", { data: settings });

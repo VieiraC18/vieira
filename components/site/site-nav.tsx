@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { BrandIcon, BrandLogo } from "@/components/brand/brand";
+import { BrandLogo, FlatBrand } from "@/components/brand/brand";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 
 const links = [
@@ -48,10 +48,10 @@ export function SiteNav() {
           onClick={() => setOpen(false)}
         >
           <span className="nav-brand-full">
-            <BrandLogo priority />
+            <FlatBrand />
           </span>
           <span className="nav-brand-icon">
-            <BrandIcon size={37} priority />
+            <FlatBrand compact />
           </span>
         </Link>
         <nav className="desktop-nav" aria-label="Navegação principal">

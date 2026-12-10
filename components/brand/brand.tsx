@@ -1,5 +1,25 @@
 import Image from "next/image";
 
+export function FlatBrand({ compact = false }: { compact?: boolean }) {
+  return (
+    <span className="flat-brand" aria-label="Vieira Systems">
+      <svg className="flat-brand-mark" viewBox="0 0 62 54" aria-hidden="true">
+        <path d="M2 4h17l20 31-10 15z" fill="#165bce" />
+        <path
+          d="M59 4H42C31 4 25 14 31 22l7 9c3 4 2 7-1 11L28 52h13c7 0 10-3 13-7l5-7c4-6 4-11 0-16l-6-7c-1-2 0-3 2-3z"
+          fill="currentColor"
+        />
+      </svg>
+      {!compact && (
+        <span className="flat-brand-name">
+          <strong>VIEIRA</strong>
+          <span>SYSTEMS</span>
+        </span>
+      )}
+    </span>
+  );
+}
+
 export const brandAssets = {
   full: "/brand/logo-vieira-systems.png",
   icon: "/brand/icon-vieira-systems.png",

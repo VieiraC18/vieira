@@ -98,11 +98,6 @@ export default async function ProjectDetail({ params }: Props) {
           {project.client && !project.hideClient && (
             <p>Cliente: {project.client}</p>
           )}
-          <div className="project-stack">
-            {project.technologies.map((technology) => (
-              <span key={technology}>{technology}</span>
-            ))}
-          </div>
           {externalUrl && (
             <a
               href={externalUrl}
@@ -174,6 +169,16 @@ export default async function ProjectDetail({ params }: Props) {
                 </section>
               )}
             </article>
+          </div>
+        </section>
+      )}
+      {project.technologies.length > 0 && (
+        <section className="page-wrap">
+          <h2>Tecnologias utilizadas</h2>
+          <div className="project-stack">
+            {project.technologies.map((technology) => (
+              <span key={technology}>{technology}</span>
+            ))}
           </div>
         </section>
       )}

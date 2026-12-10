@@ -127,6 +127,45 @@ export function AnalyticsConsent({
   }, []);
 
   useEffect(() => {
+    if (!accepted || (!ids.ga && !ids.gtm)) return;
+    const record = (event: Event) => {
+      const detail = (
+        event as CustomEvent<{ event?: string; category?: string }>
+      ).detail;
+      if (
+        !detail ||
+        !["demo_aberta", "orcamento_iniciado", "pedido_enviado"].includes(
+          detail.event ?? "",
+        )
+      )
+        return;
+      const category = [
+        "sites",
+        "sistemas",
+        "automacoes",
+        "dados",
+        "ia",
+      ].includes(detail.category ?? "")
+        ? detail.category
+        : undefined;
+      const tracking = window as TrackingWindow & { dataLayer?: unknown[] };
+      if (ids.ga && tracking.gtag)
+        tracking.gtag(
+          "event",
+          detail.event,
+          category ? { demo_categoria: category } : {},
+        );
+      else if (ids.gtm && tracking.dataLayer)
+        tracking.dataLayer.push({
+          event: detail.event,
+          ...(category ? { demo_categoria: category } : {}),
+        });
+    };
+    window.addEventListener("vs:conversion", record);
+    return () => window.removeEventListener("vs:conversion", record);
+  }, [accepted, ids.ga, ids.gtm]);
+
+  useEffect(() => {
     if (wasAccepted.current && !accepted) {
       const tracking = window as TrackingWindow;
       tracking.gtag?.("consent", "update", {

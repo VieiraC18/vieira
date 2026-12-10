@@ -1,0 +1,120 @@
+.preview {
+  overflow: hidden;
+  border: 1px solid var(--editorial-line);
+  border-radius: 20px;
+  background: var(--editorial-bg);
+  box-shadow: 0 24px 55px #12284b16;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--editorial-line);
+  color: var(--editorial-text);
+}
+.bar svg,
+.caption svg {
+  color: var(--editorial-accent);
+}
+.bar span {
+  margin-left: auto;
+  color: var(--editorial-muted);
+  font-size: 0.75rem;
+}
+.content {
+  padding: clamp(18px, 3vw, 35px);
+  background: var(--editorial-panel);
+}
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--editorial-muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.order {
+  margin-top: 14px;
+  padding: 22px;
+  background: var(--editorial-bg);
+  border: 1px solid var(--editorial-line);
+  border-radius: 13px;
+}
+.order small {
+  display: block;
+  color: var(--editorial-muted);
+}
+.order strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 1.4rem;
+  color: var(--editorial-text);
+}
+.order p {
+  margin: 5px 0 18px;
+  color: var(--editorial-muted);
+  font-size: 0.85rem;
+}
+.progress {
+  display: flex;
+  gap: 5px;
+}
+.progress i {
+  height: 5px;
+  flex: 1;
+  border-radius: 8px;
+  background: var(--editorial-line);
+}
+.progress i[data-active="true"] {
+  background: var(--editorial-action);
+}
+.status {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 12px;
+  color: var(--editorial-accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 17px;
+}
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--editorial-action);
+  color: white;
+  font-weight: 700;
+}
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--editorial-accent);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+.order details {
+  margin-bottom: 16px;
+  color: var(--editorial-muted);
+  font-size: 0.83rem;
+}
+.order summary {
+  color: var(--editorial-accent);
+  cursor: pointer;
+  font-weight: 650;
+}
+.order details p {
+  margin: 8px 0 0;
+}

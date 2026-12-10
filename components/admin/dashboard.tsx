@@ -318,7 +318,11 @@ export function Dashboard({ analytics = false }: { analytics?: boolean }) {
                               >
                                 {lead.name}
                               </Link>
-                              <small>{lead.company || lead.email}</small>
+                              <small>
+                                {lead.company ||
+                                  lead.email ||
+                                  "Contato por WhatsApp"}
+                              </small>
                             </td>
                             <td>{lead.needs?.[0] || "A entender"}</td>
                             <td>

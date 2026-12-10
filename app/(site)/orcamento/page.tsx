@@ -1,9 +1,8 @@
 import { getPublicSettings } from "@/lib/server/public";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { QuoteWizard } from "@/components/site/quote-wizard";
-import { BrandIcon } from "@/components/brand/brand";
 export const generateMetadata = () =>
   pageMetadata({
     title: "Conte seu projeto",
@@ -14,7 +13,7 @@ export const generateMetadata = () =>
 export default async function QuotePage({
   searchParams,
 }: {
-  searchParams: Promise<{ necessidade?: string }>;
+  searchParams: Promise<{ necessidade?: string; exemplo?: string }>;
 }) {
   const [settings, params] = await Promise.all([
     getPublicSettings(),
@@ -23,15 +22,6 @@ export default async function QuotePage({
   return (
     <section className="quote-page">
       <div className="page-wrap">
-        <div className="quote-top">
-          <Link href="/" className="quote-back">
-            <ArrowLeft size={15} /> Início
-          </Link>
-          <BrandIcon size={35} />
-          <span className="quote-secure">
-            <ShieldCheck size={15} /> Formulário seguro
-          </span>
-        </div>
         <div className="quote-layout">
           <div className="quote-side">
             <span className="eyebrow">VIEIRA SYSTEMS · PROJETOS</span>
@@ -51,24 +41,15 @@ export default async function QuotePage({
                 <i /> A tecnologia é definida depois do diagnóstico.
               </span>
             </div>
-            <div className="quote-side-note">
-              <span className="quote-note-line" />
-              <span>
-                Entender.
-                <br />
-                Mapear.
-                <br />
-                Construir com propósito.
-              </span>
-            </div>
           </div>
           <QuoteWizard
             initialNeed={
               typeof params.necessidade === "string" ? params.necessidade : ""
             }
-            investmentEnabled={settings.budgetEnabled}
-            investmentRanges={settings.budgetRanges}
-            hasWhatsapp={!!settings.whatsapp}
+            initialExample={
+              typeof params.exemplo === "string" ? params.exemplo : ""
+            }
+            whatsapp={settings.whatsapp}
           />
         </div>
         <div className="quote-foot">

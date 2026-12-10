@@ -147,11 +147,13 @@ export function IntegrationNetwork() {
                   <>
                     <AudioLines size={16} />
                     <span>Orçamento</span>
+                    <b>#0248</b>
                   </>
                 ) : i === 2 ? (
                   <>
                     <Check size={15} />
                     <span>Comercial</span>
+                    <b>#0248</b>
                   </>
                 ) : (
                   <>
@@ -189,15 +191,12 @@ export function IntegrationNetwork() {
           <Control size={18} />
         </button>
         <div className={s.readout} aria-live={running ? "off" : "polite"}>
-          <small>Simulação de um pedido · {step + 1} de 4</small>
+          <small>Pedido #0248 · Simulação · {step + 1} de 4</small>
           <strong>{stages[step].action}</strong>
           <p>{stages[step].detail}</p>
         </div>
-        <Link
-          className={s.link}
-          href={`/?exemplo=${stages[step].example}#demonstracoes`}
-        >
-          Explorar exemplo <ArrowUpRight size={16} />
+        <Link className={s.link} href="/?exemplo=sistemas#demonstracoes">
+          Ver a ordem de serviço <ArrowUpRight size={16} />
         </Link>
       </div>
       <div className={s.progress} aria-hidden="true">

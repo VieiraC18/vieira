@@ -142,7 +142,7 @@ export type ServiceSlug = keyof typeof servicePages;
 export const servicePageNames: Record<ServiceSlug, string> = {
   servicos: "Serviços de tecnologia",
   solucoes: "Soluções para empresas",
-  automacao: "Automação de processos",
+  automacao: "Automação de planilhas e processos",
   dados: "Automação de dados e BI",
   "inteligencia-artificial": "Inteligência artificial aplicada",
   consultoria: "Consultoria tecnológica",

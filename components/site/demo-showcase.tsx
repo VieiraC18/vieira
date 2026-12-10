@@ -24,6 +24,7 @@ import {
   Workflow,
 } from "lucide-react";
 import styles from "./demo-showcase.module.css";
+import { recordConversion } from "@/lib/conversion-events";
 
 const demos = [
   {
@@ -380,6 +381,10 @@ export function DemoShowcase({ example }: { example?: string }) {
       demos.findIndex(({ id }) => id === example),
     ),
   );
+  const openedDemo = useRef(
+    demos[demo].id as "sites" | "sistemas" | "automacoes" | "dados" | "ia",
+  );
+  const recordedOpen = useRef(false);
   const [step, setStep] = useState(0);
   const [playback, setPlayback] = useState<"auto" | "playing" | "paused">(
     "auto",
@@ -397,6 +402,10 @@ export function DemoShowcase({ example }: { example?: string }) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         onScreen = entry.isIntersecting;
+        if (onScreen && !recordedOpen.current) {
+          recordedOpen.current = true;
+          recordConversion("demo_aberta", openedDemo.current);
+        }
         update();
       },
       { threshold: 0.35 },
@@ -428,6 +437,10 @@ export function DemoShowcase({ example }: { example?: string }) {
   }, [demo, lastStep, playing, step]);
 
   function selectDemo(index: number) {
+    recordConversion(
+      "demo_aberta",
+      demos[index].id as "sites" | "sistemas" | "automacoes" | "dados" | "ia",
+    );
     if (index === demo) return;
     setDemo(index);
     setStep(0);
@@ -493,7 +506,7 @@ export function DemoShowcase({ example }: { example?: string }) {
           <h3>{active.title}</h3>
           <p>{active.intro}</p>
           <Link
-            href={`/orcamento?necessidade=${encodeURIComponent(active.need)}`}
+            href={`/orcamento?necessidade=${encodeURIComponent(active.need)}${demo === 1 ? "&exemplo=oficina" : ""}`}
             className={styles.cta}
           >
             Quero algo parecido <ArrowUpRight size={15} />

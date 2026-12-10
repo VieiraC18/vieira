@@ -7,6 +7,8 @@ import { JsonLd } from "@/components/site/json-ld";
 import { getPublicProjects } from "@/lib/server/public";
 import { breadcrumbSchema, getSiteOrigin, pageMetadata } from "@/lib/seo";
 import { safeImageUrl } from "@/lib/public-links";
+import { OficinaPreview } from "@/components/site/oficina-preview";
+import { RelatorioPreview } from "@/components/site/relatorio-preview";
 import styles from "@/components/site/public-content.module.css";
 
 const description =
@@ -53,6 +55,42 @@ export default async function ProjectsPage() {
       </section>
       <section className="section projects-section">
         <div className={`page-wrap ${styles.projectList}`}>
+          <article className={styles.demoCase}>
+            <div>
+              <span className="eyebrow">DEMONSTRAÇÃO · DADOS FICTÍCIOS</span>
+              <h2>Oficina Norte</h2>
+              <p>
+                Uma ordem de serviço pode reunir histórico, acompanhamento e um
+                documento para entrega. Experimente a mudança de status abaixo.
+              </p>
+              <p>Histórico → ordem → PDF</p>
+              <Link
+                href="/orcamento?necessidade=Sistema&exemplo=oficina"
+                className="text-link"
+              >
+                Conversar sobre um sistema <ArrowUpRight size={16} />
+              </Link>
+            </div>
+            <OficinaPreview />
+          </article>
+          <article className={styles.demoCase}>
+            <div>
+              <span className="eyebrow">DEMONSTRAÇÃO · DADOS FICTÍCIOS</span>
+              <h2>Automação de relatórios</h2>
+              <p>
+                Um fluxo pode receber arquivos, conferir os dados e atualizar um
+                painel para acompanhamento.
+              </p>
+              <p>Arquivo → validação → painel</p>
+              <Link
+                href="/orcamento?necessidade=Automação%20de%20dados"
+                className="text-link"
+              >
+                Conversar sobre automação <ArrowUpRight size={16} />
+              </Link>
+            </div>
+            <RelatorioPreview />
+          </article>
           {projects.length ? (
             projects.map((project, index) => {
               const cover = safeImageUrl(project.image);

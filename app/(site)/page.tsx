@@ -1,48 +1,24 @@
-import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Braces,
-  ChartNoAxesCombined,
-  Database,
-  Network,
-  PanelsTopLeft,
-  Sparkles,
-  Workflow,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { DemoShowcase } from "@/components/site/demo-showcase";
 import { ProblemSelector } from "@/components/site/problem-selector";
 import { IntegrationNetwork } from "@/components/site/integration-network";
-import {
-  getContent,
-  getPublicServices,
-  getPublicSettings,
-} from "@/lib/server/public";
+import { OficinaPreview } from "@/components/site/oficina-preview";
+import { getContent, getPublicSettings } from "@/lib/server/public";
 import { defaultContent } from "@/lib/server/defaults";
 import { pageMetadata } from "@/lib/seo";
 import styles from "./home.module.css";
 
 const editorialHero = {
   eyebrow: "Desenvolvimento sob medida",
-  title: "Sites e sistemas que acompanham seu negócio.",
+  title: "Sistemas e automações para tirar sua operação do improviso.",
   description:
-    "Criamos sites para conquistar clientes, sistemas para organizar a operação e automações para liberar tempo da sua equipe.",
-  primaryCta: "Conte seu projeto",
-  secondaryCta: "Veja as demonstrações",
+    "Criamos sites que recebem pedidos, sistemas que organizam o trabalho e painéis que mostram o que precisa de atenção.",
+  primaryCta: "Conversar sobre meu projeto",
+  secondaryCta: "Testar uma demonstração",
 };
 
 const previousHero = defaultContent.hero as typeof editorialHero;
-const serviceIcons: Record<string, typeof Braces> = {
-  sites: PanelsTopLeft,
-  software: Braces,
-  "automacao-de-processos": Workflow,
-  "automacao-de-dados": Database,
-  "dados-e-bi": ChartNoAxesCombined,
-  integracoes: Network,
-  "inteligencia-artificial": Sparkles,
-};
-
 export async function generateMetadata() {
   const settings = await getPublicSettings();
   return pageMetadata({
@@ -57,7 +33,7 @@ export default async function HomePage({
 }: {
   searchParams: Promise<{ exemplo?: string }>;
 }) {
-  const [hero, solutions, differentials, faq, services] = await Promise.all([
+  const [hero, solutions, differentials, faq] = await Promise.all([
     getContent("hero", editorialHero),
     getContent(
       "solutions",
@@ -82,7 +58,6 @@ export default async function HomePage({
         items: { question: string; answer: string }[];
       },
     ),
-    getPublicServices(),
   ]);
 
   function heroText(field: keyof typeof editorialHero) {
@@ -91,7 +66,6 @@ export default async function HomePage({
       : hero[field];
   }
 
-  const featured = services.filter((service) => service.featured).slice(0, 6);
   const customSecondary =
     heroText("secondaryCta") !== editorialHero.secondaryCta;
   const { exemplo } = await searchParams;
@@ -100,15 +74,14 @@ export default async function HomePage({
   return (
     <div className={styles.home}>
       <section className={styles.hero} aria-labelledby="home-title">
-        <div className={styles.wrap}>
+        <div className={`${styles.wrap} ${styles.heroLayout}`}>
           <div className={styles.heroCopy}>
             <span className={styles.heroLabel}>{heroText("eyebrow")}</span>
             <h1 id="home-title">
               {heroText("title") === editorialHero.title ? (
                 <>
-                  Sites e sistemas
-                  <br className={styles.heroBreak} /> que acompanham{" "}
-                  <em>seu negócio.</em>
+                  Sistemas e automações para tirar sua operação do{" "}
+                  <em>improviso.</em>
                 </>
               ) : (
                 heroText("title")
@@ -132,18 +105,7 @@ export default async function HomePage({
               </Link>
             </div>
           </div>
-          <figure className={styles.product}>
-            <Image
-              src="/showcase/estudio-produto.webp"
-              alt="Painel de indicadores em um monitor e lista de ordens de serviço em um celular"
-              width={1350}
-              height={780}
-              sizes="(max-width: 750px) 94vw, 1120px"
-              loading="eager"
-              fetchPriority="high"
-              className={styles.cover}
-            />
-          </figure>
+          <OficinaPreview />
         </div>
       </section>
 
@@ -157,8 +119,7 @@ export default async function HomePage({
             <div>
               <span className={styles.label}>Demonstrações interativas</span>
               <h2 id="demo-title">
-                Veja o que podemos
-                <br /> criar para sua empresa.
+                Veja o que podemos criar para sua empresa.
               </h2>
             </div>
             <p>
@@ -175,13 +136,10 @@ export default async function HomePage({
         className={styles.caseSection}
         aria-labelledby="case-title"
       >
-        <div className={styles.wrap}>
+        <div className={`${styles.wrap} ${styles.caseLayout}`}>
           <div className={styles.caseCopy}>
             <span className={styles.label}>Integrações sob medida</span>
-            <h2 id="case-title">
-              Dados, automação e IA.
-              <br /> Tudo conectado.
-            </h2>
+            <h2 id="case-title">Dados, automação e IA. Tudo conectado.</h2>
             <p>
               Conectamos o que sua empresa já usa para que os dados certos
               cheguem a quem precisa e as tarefas repetitivas rodem sozinhas.
@@ -194,54 +152,63 @@ export default async function HomePage({
                 Na nossa plataforma, cada pedido enviado pelo site chega direto
                 ao painel da equipe.
               </p>
-              <Link href="/projetos" className={styles.inlineLink}>
-                Conheça a plataforma <ArrowUpRight size={17} />
+              <Link
+                href="/projetos/plataforma-vieira-systems"
+                className={styles.inlineLink}
+              >
+                Ver como o site recebe pedidos <ArrowUpRight size={17} />
               </Link>
             </figcaption>
           </figure>
         </div>
       </section>
 
-      {featured.length > 0 && (
-        <section
-          className={styles.section}
-          id="servicos"
-          aria-labelledby="service-title"
-        >
-          <div className={styles.wrap}>
-            <div className={styles.sectionIntro}>
-              <div>
-                <span className={styles.label}>Serviços</span>
-                <h2 id="service-title">
-                  Do primeiro site à operação integrada.
-                </h2>
-              </div>
-              <Link href="/servicos" className={styles.inlineLink}>
-                Ver todos os serviços <ArrowUpRight size={17} />
-              </Link>
+      <section
+        className={styles.section}
+        id="servicos"
+        aria-labelledby="service-title"
+      >
+        <div className={styles.wrap}>
+          <div className={styles.sectionIntro}>
+            <div>
+              <span className={styles.label}>Como podemos ajudar</span>
+              <h2 id="service-title">
+                Tecnologia para cada etapa do trabalho.
+              </h2>
             </div>
-            <div className={styles.services}>
-              {featured.map((service) => {
-                const Icon = serviceIcons[service.slug] ?? Braces;
-                return (
-                  <Link
-                    key={service.id}
-                    href={`/servicos/${service.slug}`}
-                    className={styles.service}
-                  >
-                    <span>
-                      <Icon strokeWidth={1.6} size={22} />
-                      <ArrowUpRight size={17} />
-                    </span>
-                    <h3>{service.name}</h3>
-                    <p>{service.summary}</p>
-                  </Link>
-                );
-              })}
-            </div>
+            <Link href="/servicos" className={styles.inlineLink}>
+              Ver todos os serviços <ArrowUpRight size={17} />
+            </Link>
           </div>
-        </section>
-      )}
+          <div className={styles.services}>
+            {[
+              [
+                "Sites e sistemas",
+                "Receba pedidos e organize a operação em ferramentas feitas para sua empresa.",
+                "/servicos",
+              ],
+              [
+                "Automação e integrações",
+                "Conecte as ferramentas e reduza tarefas repetitivas.",
+                "/automacao",
+              ],
+              [
+                "Dados e IA",
+                "Acompanhe indicadores e encontre informações para decidir.",
+                "/dados",
+              ],
+            ].map(([title, description, href]) => (
+              <Link key={href} href={href} className={styles.service}>
+                <span>
+                  <ArrowUpRight size={19} />
+                </span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section
         className={`${styles.section} ${styles.explorer}`}
@@ -256,7 +223,19 @@ export default async function HomePage({
             </div>
             <p>{solutions.description}</p>
           </div>
-          <ProblemSelector items={solutions.items} />
+          <ProblemSelector
+            items={solutions.items
+              .filter((item) =>
+                [
+                  "Automação de processos",
+                  "Automação de dados",
+                  "Sistema",
+                  "Site",
+                  "Consultoria",
+                ].includes(item.need),
+              )
+              .slice(0, 5)}
+          />
         </div>
       </section>
 
@@ -275,7 +254,23 @@ export default async function HomePage({
               <p>{differentials.description}</p>
             </div>
             <div className={styles.differences}>
-              {differentials.items.map(({ title, description }) => (
+              {[
+                {
+                  title: "Mapa do processo",
+                  description:
+                    "Entendemos as etapas, as pessoas envolvidas e as necessidades do projeto.",
+                },
+                {
+                  title: "Protótipo",
+                  description:
+                    "Apresentamos uma proposta visual para conversar sobre o caminho antes da construção.",
+                },
+                {
+                  title: "Entrega validada e documentada",
+                  description:
+                    "Validamos o que foi desenvolvido e documentamos a solução entregue.",
+                },
+              ].map(({ title, description }) => (
                 <article key={title}>
                   <h3>{title}</h3>
                   <p>{description}</p>
@@ -300,6 +295,38 @@ export default async function HomePage({
                   <p>{answer}</p>
                 </details>
               ))}
+              {[
+                {
+                  question: "Como funciona a implantação?",
+                  answer:
+                    "A implantação é planejada conforme a solução, as ferramentas utilizadas e o escopo acordado na proposta.",
+                },
+                {
+                  question: "Como funciona a manutenção?",
+                  answer:
+                    "A necessidade de manutenção e o acompanhamento após a entrega são definidos na proposta, de acordo com o projeto.",
+                },
+                {
+                  question: "O que recebo ao final do projeto?",
+                  answer:
+                    "A proposta detalha o que será entregue, a documentação e as condições de acesso e propriedade dos materiais.",
+                },
+              ]
+                .filter(
+                  (item) =>
+                    !faq.items.some(
+                      (existing) => existing.question === item.question,
+                    ),
+                )
+                .map((item) => (
+                  <details key={item.question}>
+                    <summary>
+                      {item.question}
+                      <span aria-hidden="true">+</span>
+                    </summary>
+                    <p>{item.answer}</p>
+                  </details>
+                ))}
             </div>
           </div>
         </section>

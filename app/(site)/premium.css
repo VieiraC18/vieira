@@ -1,6 +1,13 @@
+html:has(.site-header) {
+  --site-header-height: 64px;
+  --site-content-width: min(100% - clamp(32px, 6vw, 96px), 1200px);
+  scroll-padding-top: calc(var(--site-header-height) + 12px);
+}
+
 /* Shared palette for the public site. The administrative UI uses its own tokens. */
 :is(.site-header, #conteudo, .site-footer) {
   --ease-premium: cubic-bezier(0.23, 1, 0.32, 1);
+  --space-section: clamp(33px, 5.2vw, 68px);
   --editorial-bg: #fff;
   --editorial-quiet: #f3f5f8;
   --editorial-panel: #f7f9fc;
@@ -70,17 +77,43 @@ html[data-theme="dark"] :is(.site-header, #conteudo, .site-footer) {
 }
 
 .site-header {
-  height: 74px;
-  margin-bottom: -74px;
+  height: var(--site-header-height);
+  margin-bottom: 0;
   border-bottom: 1px solid var(--editorial-line);
   background: var(--glass);
   backdrop-filter: blur(18px);
 }
 .site-header .nav-inner {
-  width: min(100% - 48px, 1220px);
+  width: var(--site-content-width);
 }
 .site-header .nav-brand {
   min-width: 155px;
+}
+.flat-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--editorial-text);
+}
+.flat-brand-mark {
+  display: block;
+  width: 37px;
+  height: 34px;
+  flex: none;
+}
+.flat-brand-name {
+  display: grid;
+  gap: 1px;
+  line-height: 1;
+}
+.flat-brand-name strong {
+  font: 800 17px/1 var(--font-display);
+  letter-spacing: -0.055em;
+}
+.flat-brand-name > span {
+  font: 750 8px/1 var(--font-display);
+  letter-spacing: 0.24em;
+  color: var(--editorial-accent);
 }
 .site-header .nav-brand .brand-plaque {
   width: 150px;
@@ -107,10 +140,54 @@ html[data-theme="dark"] :is(.site-header, #conteudo, .site-footer) {
   border-color: transparent;
   box-shadow: none;
 }
+.site-header .nav-brand-icon {
+  background: transparent;
+}
 
 #conteudo .section-heading h2 {
   letter-spacing: -0.045em;
   text-wrap: balance;
+}
+#conteudo .page-wrap,
+.site-footer .page-wrap {
+  width: var(--site-content-width);
+}
+#conteudo :is(.inner-hero, .case-study-hero, .legal-page) {
+  padding-top: clamp(24px, 4vw, 56px);
+}
+#conteudo .legal-page {
+  max-width: 840px;
+}
+#conteudo .inner-hero {
+  padding-bottom: clamp(24px, 4vw, 56px);
+}
+#conteudo .breadcrumb {
+  flex-wrap: wrap;
+  margin-bottom: clamp(20px, 3vw, 34px);
+}
+#conteudo .inner-hero-grid {
+  gap: clamp(22px, 4vw, 52px);
+}
+#conteudo :is(.inner-hero, .case-study-hero) h1 {
+  font-size: clamp(2.15rem, 4vw, 3.65rem);
+  overflow-wrap: anywhere;
+}
+#conteudo .quote-page {
+  padding-top: 0;
+}
+#conteudo .quote-layout {
+  padding-top: clamp(24px, 4vw, 52px);
+  gap: clamp(22px, 5vw, 72px);
+}
+#conteudo .quote-side {
+  position: static;
+  padding-top: 0;
+}
+#conteudo .quote-side h1 {
+  font-size: clamp(1.95rem, 3.7vw, 3.25rem);
+}
+#conteudo .wizard-content {
+  min-height: 0;
 }
 #conteudo .section-heading > p {
   font-size: 16px;
@@ -139,29 +216,63 @@ html[data-theme="dark"] :is(.site-header, #conteudo, .site-footer) {
   color: var(--editorial-text);
 }
 .site-footer .footer-main {
-  padding-block: 70px 54px;
+  padding-block: 42px 32px;
 }
 .site-footer .footer-link {
   color: var(--editorial-accent);
 }
 
 @media (max-width: 940px) {
-  .site-header {
-    height: 64px;
-    margin-bottom: -64px;
-  }
   .site-header .nav-brand {
     min-width: 0;
   }
 }
 @media (max-width: 680px) {
-  .site-header .nav-inner {
-    width: calc(100% - 32px);
+  html:has(.site-header) {
+    --site-header-height: 56px;
+    scroll-padding-top: 12px;
+  }
+  .site-header {
+    position: relative;
   }
   .site-header .nav-actions {
     gap: 2px;
   }
   .site-footer .footer-main {
-    padding-block: 48px 36px;
+    padding-block: 32px 24px;
   }
+}
+.quote-context {
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: var(--brand-blue-soft);
+  color: var(--ink-strong);
+  font-size: 0.88rem;
+}
+.quote-alternative {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.quote-alternative a {
+  color: var(--brand-cyan);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.quote-briefing {
+  margin: 16px 0;
+  color: var(--muted);
+}
+.quote-briefing summary {
+  cursor: pointer;
+  color: var(--brand-cyan);
+  font-weight: 650;
+}
+.wizard-privacy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
 }

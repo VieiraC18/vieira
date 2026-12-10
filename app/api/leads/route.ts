@@ -23,7 +23,8 @@ export const POST = api(async (request) => {
     ),
   );
   await rateLimit("lead-ip", requestAddress(request), 15, 3600);
-  await rateLimit("lead-email", input.email, 5, 3600);
+  if (input.email) await rateLimit("lead-email", input.email, 5, 3600);
+  if (input.whatsapp) await rateLimit("lead-phone", input.whatsapp, 5, 3600);
   const settings = await getPublicSettings();
   const { consent, website, ...data } = input;
   void consent;
