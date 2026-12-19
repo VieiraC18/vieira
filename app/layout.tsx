@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import WhatsAppFloat from "@/components/site/WhatsAppFloat";
 import "./globals.css";
 
 const bodyFont = localFont({
@@ -47,13 +48,6 @@ export const metadata: Metadata = {
     description: "Software, automação, integração e dados para empresas.",
     images: ["/opengraph-image"],
   },
-  icons: {
-    icon: [
-      { url: "/icons/vs-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icons/vs-48.png", sizes: "48x48", type: "image/png" },
-    ],
-    apple: [{ url: "/icons/vs-180.png", sizes: "180x180", type: "image/png" }],
-  },
   manifest: "/manifest.webmanifest",
   robots: { index: true, follow: true },
 };
@@ -85,7 +79,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <WhatsAppFloat />
+      </body>
     </html>
   );
 }

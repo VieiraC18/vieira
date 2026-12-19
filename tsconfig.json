@@ -31,5 +31,5 @@
     ".next-test/types/**/*.ts",
     ".next-test/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", ".next-test", ".data"]
+  "exclude": ["node_modules", ".next-test", ".data", "correcoes-site-vieira-systems"]
 }

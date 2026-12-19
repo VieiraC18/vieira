@@ -1,0 +1,33 @@
+.float {
+  display: none;
+  position: fixed;
+  right: calc(20px + env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 50;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 6px 18px #071c3333;
+}
+
+:global(body:has(.site-header):not(:has(#cookie-preferences))) .float {
+  display: flex;
+}
+
+.float:focus-visible {
+  outline: 3px solid #1556af;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .float {
+    transition: transform 180ms ease;
+  }
+
+  .float:hover {
+    transform: scale(1.05);
+  }
+}
