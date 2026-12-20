@@ -3,15 +3,13 @@ import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
-  BarChart3,
   Check,
   FileSpreadsheet,
-  Globe2,
-  Workflow,
   Wrench,
 } from "lucide-react";
 import { DemoShowcase } from "@/components/site/demo-showcase";
 import { ProblemSelector } from "@/components/site/problem-selector";
+import { ServiceCarousel } from "@/components/site/service-carousel";
 import { IntegrationNetwork } from "@/components/site/integration-network";
 import { OficinaPreview } from "@/components/site/oficina-preview";
 import { getContent, getPublicSettings } from "@/lib/server/public";
@@ -30,27 +28,6 @@ const editorialHero = {
 
 const previousHero = defaultContent.hero as typeof editorialHero;
 
-const services = [
-  {
-    title: "Sites e sistemas",
-    description:
-      "Receba pedidos e organize a operação em ferramentas feitas para sua empresa.",
-    href: "/servicos",
-    icon: Globe2,
-  },
-  {
-    title: "Automação e integrações",
-    description: "Conecte as ferramentas e reduza tarefas repetitivas.",
-    href: "/automacao",
-    icon: Workflow,
-  },
-  {
-    title: "Dados e IA",
-    description: "Acompanhe indicadores e encontre informações para decidir.",
-    href: "/dados",
-    icon: BarChart3,
-  },
-];
 export async function generateMetadata() {
   const settings = await getPublicSettings();
   return pageMetadata({
@@ -278,30 +255,8 @@ export default async function HomePage({
         className={styles.caseSection}
         aria-labelledby="case-title"
       >
-        <div className={`${styles.wrap} ${styles.caseLayout}`}>
-          <div className={styles.caseCopy}>
-            <span className={styles.label}>Integrações sob medida</span>
-            <h2 id="case-title">Um pedido. Quatro etapas conectadas.</h2>
-            <p>
-              Conectamos o que sua empresa já usa para que os dados certos
-              cheguem a quem precisa e as tarefas repetitivas rodem sozinhas.
-            </p>
-          </div>
-          <div className={styles.caseImage}>
-            <IntegrationNetwork />
-            <div className={styles.caseCaption}>
-              <p>
-                Na nossa plataforma, cada pedido enviado pelo site chega direto
-                ao painel da equipe.
-              </p>
-              <Link
-                href="/projetos/plataforma-vieira-systems"
-                className={styles.inlineLink}
-              >
-                Ver como o site recebe pedidos <ArrowUpRight size={17} />
-              </Link>
-            </div>
-          </div>
+        <div className={styles.wrap}>
+          <IntegrationNetwork />
         </div>
       </section>
 
@@ -322,20 +277,7 @@ export default async function HomePage({
               Ver todos os serviços <ArrowUpRight size={17} />
             </Link>
           </div>
-          <div className={styles.services}>
-            {services.map(({ title, description, href, icon: Icon }) => (
-              <Link key={href} href={href} className={styles.service}>
-                <span className={styles.serviceIcon}>
-                  <Icon size={21} />
-                </span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
-                <ArrowUpRight className={styles.serviceArrow} size={19} />
-              </Link>
-            ))}
-          </div>
+          <ServiceCarousel />
         </div>
       </section>
 

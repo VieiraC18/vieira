@@ -3,152 +3,188 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight,
   ArrowUpRight,
-  BrainCircuit,
-  ChartNoAxesCombined,
-  FileText,
-  Pause,
-  Play,
-  Workflow,
+  BellRing,
+  Check,
+  CircleCheck,
+  Inbox,
+  LayoutDashboard,
+  MousePointer2,
+  Tag,
+  Wrench,
 } from "lucide-react";
 import styles from "./integration-network.module.css";
 
 const stages = [
   {
-    label: "Dados",
-    icon: FileText,
-    action: "Pedido recebido",
-    result: "#0248 · Novo pedido",
-    detail: "O formulário envia os dados do pedido ao sistema.",
+    title: "Pedido recebido",
+    detail: "O formulário cria o pedido #0248 com a mensagem do cliente.",
+    icon: Inbox,
   },
   {
-    label: "IA aplicada",
-    icon: BrainCircuit,
-    action: "Assunto identificado",
-    result: "#0248 · Orçamento",
-    detail:
-      "A IA identifica uma solicitação de orçamento e sugere a categoria.",
+    title: "Assunto identificado",
+    detail: "A automação reconhece o serviço e classifica o orçamento.",
+    icon: Tag,
   },
   {
-    label: "Automação",
-    icon: Workflow,
-    action: "Equipe notificada",
-    result: "#0248 · Comercial",
-    detail: "A regra encaminha o orçamento para a equipe comercial.",
+    title: "Equipe avisada",
+    detail: "A equipe da oficina recebe o resumo para preparar a resposta.",
+    icon: BellRing,
   },
   {
-    label: "Painel de dados",
-    icon: ChartNoAxesCombined,
-    action: "Indicador atualizado",
-    result: "#0248 · +1 oportunidade",
-    detail: "O painel registra mais uma oportunidade de venda.",
+    title: "Painel atualizado",
+    detail: "O pedido entra na fila de atendimento com o status Novo.",
+    icon: LayoutDashboard,
   },
 ];
 
 export function IntegrationNetwork() {
-  const root = useRef<HTMLDivElement>(null);
+  const timeline = useRef<HTMLOListElement>(null);
   const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const [visible, setVisible] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    if (!root.current) return;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const respectPreference = () => setReducedMotion(preference.matches);
-    respectPreference();
-    let onscreen = false;
-    const sync = () => setVisible(onscreen && !document.hidden);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        onscreen = entry.isIntersecting;
-        sync();
-      },
-      { threshold: 0.25 },
+    const list = timeline.current;
+    if (!list) return;
+    const guided = window.matchMedia(
+      "(min-width: 901px) and (min-height: 690px) and (prefers-reduced-motion: no-preference)",
     );
-    observer.observe(root.current);
-    document.addEventListener("visibilitychange", sync);
-    preference.addEventListener("change", respectPreference);
+    let frame = 0;
+    function measure() {
+      frame = 0;
+      if (!guided.matches || !list) return;
+      const rect = list.getBoundingClientRect();
+      const progress = (window.innerHeight * 0.54 - rect.top) / rect.height;
+      setStep(
+        Math.min(
+          stages.length - 1,
+          Math.max(0, Math.floor(progress * stages.length)),
+        ),
+      );
+    }
+    function schedule() {
+      if (!frame && guided.matches) frame = requestAnimationFrame(measure);
+    }
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    guided.addEventListener("change", schedule);
     return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-      preference.removeEventListener("change", respectPreference);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      guided.removeEventListener("change", schedule);
     };
   }, []);
 
-  const running = visible && playing && !reducedMotion;
-  const Control = reducedMotion ? ArrowRight : playing ? Pause : Play;
-
   return (
-    <div ref={root} className={styles.network} data-running={running}>
-      <div className={styles.stage}>
-        <p className={styles.reference}>
-          <span>Fluxo demonstrativo</span>
-          <strong>Pedido #0248</strong>
+    <div className={styles.layout}>
+      <div className={styles.story}>
+        <span className={styles.label}>Integrações sob medida</span>
+        <h2 id="case-title">Um pedido. Quatro etapas conectadas.</h2>
+        <p className={styles.intro}>
+          Veja como um pedido de orçamento chega do site ao painel da oficina.
         </p>
-        <ol className={styles.nodes} aria-label="Etapas da integração">
-          {stages.map(({ label, icon: Icon, action, result }, index) => (
-            <li key={label} data-complete={index < step}>
+        <ol
+          className={styles.timeline}
+          ref={timeline}
+          aria-label="Etapas da automação"
+        >
+          {stages.map(({ title, detail, icon: Icon }, index) => (
+            <li key={title} data-complete={index < step}>
               <button
                 type="button"
-                className={styles.node}
-                aria-pressed={step === index}
-                onClick={() => {
-                  setStep(index);
-                  setPlaying(false);
-                }}
+                aria-pressed={index === step}
+                aria-controls="oficina-simulacao"
+                onClick={() => setStep(index)}
               >
-                <span className={styles.nodeLabel}>
-                  <Icon size={17} aria-hidden="true" /> {label}
+                <span className={styles.marker}>
+                  {index < step ? <Check size={18} /> : <Icon size={18} />}
                 </span>
-                <strong>{action}</strong>
-                <small>{result}</small>
+                <span>
+                  <strong>{title}</strong>
+                  <span className={styles.detail}>{detail}</span>
+                </span>
               </button>
-              {index < stages.length - 1 && (
-                <span className={styles.connector} aria-hidden="true" />
-              )}
             </li>
           ))}
         </ol>
       </div>
-      <div className={styles.console}>
-        <button
-          type="button"
-          className={styles.control}
-          onClick={() => {
-            if (reducedMotion)
-              setStep((current) => (current + 1) % stages.length);
-            else setPlaying((current) => !current);
-          }}
-          aria-label={
-            reducedMotion
-              ? "Próxima etapa"
-              : playing
-                ? "Pausar fluxo"
-                : "Reproduzir fluxo"
-          }
-        >
-          <Control size={18} aria-hidden="true" />
-        </button>
-        <div className={styles.readout} aria-live={running ? "off" : "polite"}>
-          <small>
-            Etapa {step + 1} de {stages.length}
-          </small>
-          <strong>{stages[step].action}</strong>
-          <p>{stages[step].detail}</p>
+      <div className={styles.preview}>
+        <div className={styles.window} id="oficina-simulacao">
+          <div className={styles.toolbar}>
+            <strong>
+              <Wrench size={17} />
+              Oficina Norte
+            </strong>
+            <span>Simulação · Dados fictícios</span>
+          </div>
+          <div className={styles.progress} aria-hidden="true">
+            {stages.map(({ title }, index) => (
+              <i key={title} data-filled={index <= step} />
+            ))}
+          </div>
+          <div
+            className={styles.canvas}
+            data-step={step}
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <div className={styles.heading}>
+              <span>Etapa {step + 1} de 4</span>
+              <strong>{stages[step].title}</strong>
+            </div>
+            <div className={styles.ticket}>
+              <div className={styles.source}>
+                {step === 3 ? (
+                  <>
+                    <LayoutDashboard size={17} />
+                    Painel de atendimento
+                  </>
+                ) : (
+                  <>
+                    <Inbox size={17} />
+                    Formulário do site
+                  </>
+                )}
+              </div>
+              <div className={styles.row}>
+                <strong>Pedido #0248</strong>
+                {step === 3 && <span className={styles.status}>Novo</span>}
+              </div>
+              <p>Preciso revisar os freios</p>
+              {step >= 1 && (
+                <span className={styles.tag}>
+                  <Tag size={14} />
+                  Orçamento de oficina
+                </span>
+              )}
+            </div>
+            {step >= 2 && (
+              <div className={styles.notice}>
+                <CircleCheck size={18} />
+                Aviso simulado enviado à equipe
+              </div>
+            )}
+            <MousePointer2
+              aria-hidden="true"
+              className={styles.cursor}
+              size={25}
+              fill="#194eb4"
+            />
+          </div>
+          <Link
+            className={styles.order}
+            href="/?exemplo=sistemas#demonstracoes"
+          >
+            Ver a ordem de serviço <ArrowUpRight size={16} />
+          </Link>
         </div>
-        <Link className={styles.link} href="/?exemplo=sistemas#demonstracoes">
-          Ver a ordem de serviço <ArrowUpRight size={16} aria-hidden="true" />
+        <Link
+          href="/projetos/plataforma-vieira-systems"
+          className={styles.caseLink}
+        >
+          Ver como o site recebe pedidos <ArrowUpRight size={16} />
         </Link>
-      </div>
-      <div className={styles.progress} aria-hidden="true">
-        <span
-          key={step}
-          onAnimationIteration={() => {
-            if (running) setStep((current) => (current + 1) % stages.length);
-          }}
-        />
       </div>
     </div>
   );
