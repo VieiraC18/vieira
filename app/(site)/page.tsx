@@ -5,28 +5,36 @@ import {
   ArrowUpRight,
   Check,
   FileSpreadsheet,
+  Mail,
+  MessageCircle,
   Wrench,
 } from "lucide-react";
 import { DemoShowcase } from "@/components/site/demo-showcase";
 import { ProblemSelector } from "@/components/site/problem-selector";
 import { ServiceCarousel } from "@/components/site/service-carousel";
 import { IntegrationNetwork } from "@/components/site/integration-network";
-import { OficinaPreview } from "@/components/site/oficina-preview";
+import { OficinaSnapshot } from "@/components/site/oficina-preview";
 import { getContent, getPublicSettings } from "@/lib/server/public";
 import { defaultContent } from "@/lib/server/defaults";
 import { pageMetadata } from "@/lib/seo";
+import { emailUrl, whatsappUrl } from "@/lib/public-links";
+import { oficina } from "@/lib/oficina-demo";
 import styles from "./home.module.css";
 
 const editorialHero = {
-  eyebrow: "Desenvolvimento sob medida",
+  title: "Sites, sistemas e automação para empresas",
+  description:
+    "Sou Caio Vieira. Eu desenvolvo sites que recebem pedidos, sistemas que acompanham serviços e automações que atualizam planilhas e painéis.",
+  primaryCta: "Pedir orçamento",
+};
+
+const initialHero = defaultContent.hero as typeof editorialHero;
+const previousHero = {
   title: "Sistemas e automações para tirar sua operação do improviso.",
   description:
     "Criamos sites que recebem pedidos, sistemas que organizam o trabalho e painéis que mostram o que precisa de atenção.",
   primaryCta: "Conversar sobre meu projeto",
-  secondaryCta: "Testar uma demonstração",
 };
-
-const previousHero = defaultContent.hero as typeof editorialHero;
 
 export async function generateMetadata() {
   const settings = await getPublicSettings();
@@ -42,7 +50,7 @@ export default async function HomePage({
 }: {
   searchParams: Promise<{ exemplo?: string }>;
 }) {
-  const [hero, solutions, differentials, faq] = await Promise.all([
+  const [hero, solutions, differentials, faq, settings] = await Promise.all([
     getContent("hero", editorialHero),
     getContent(
       "solutions",
@@ -67,16 +75,18 @@ export default async function HomePage({
         items: { question: string; answer: string }[];
       },
     ),
+    getPublicSettings(),
   ]);
 
   function heroText(field: keyof typeof editorialHero) {
-    return hero[field] === previousHero[field]
+    return Object.is(hero[field], previousHero[field]) ||
+      Object.is(hero[field], initialHero[field])
       ? editorialHero[field]
       : hero[field];
   }
 
-  const customSecondary =
-    heroText("secondaryCta") !== editorialHero.secondaryCta;
+  const whatsapp = whatsappUrl(settings.whatsapp);
+  const email = emailUrl(settings.email);
   const { exemplo } = await searchParams;
   const example = typeof exemplo === "string" ? exemplo : undefined;
 
@@ -84,48 +94,34 @@ export default async function HomePage({
     <div className={styles.home}>
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={`${styles.wrap} ${styles.heroLayout}`}>
-          <div className={styles.heroArtwork} aria-hidden="true">
-            <Image
-              src="/showcase/estrutura-cobalto.webp"
-              alt=""
-              fill
-              sizes="(max-width: 800px) 100vw, 67vw"
-              fetchPriority="high"
-              loading="eager"
-            />
-          </div>
           <div className={styles.heroCopy}>
-            <span className={styles.heroLabel}>{heroText("eyebrow")}</span>
-            <h1 id="home-title">
-              {heroText("title") === editorialHero.title ? (
-                <>
-                  Sistemas e automações para tirar sua operação do{" "}
-                  <em>improviso.</em>
-                </>
-              ) : (
-                heroText("title")
-              )}
-            </h1>
+            <h1 id="home-title">{heroText("title")}</h1>
             <p className={styles.heroDescription}>{heroText("description")}</p>
             <div className={styles.actions}>
               <Link href="/orcamento" className={styles.primary}>
                 {heroText("primaryCta")} <ArrowUpRight size={17} />
               </Link>
-              <Link
-                href={customSecondary ? "/solucoes" : "#demonstracoes"}
-                className={styles.heroLink}
-              >
-                {heroText("secondaryCta")}{" "}
-                {customSecondary ? (
-                  <ArrowUpRight size={16} />
-                ) : (
-                  <ArrowDown size={16} />
-                )}
+              <Link href="#demonstracoes" className={styles.heroLink}>
+                Ver demonstrações <ArrowDown size={16} aria-hidden="true" />
               </Link>
             </div>
+            {(whatsapp || email) && (
+              <div className={styles.heroContact} aria-label="Contato direto">
+                {whatsapp && (
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle size={16} aria-hidden="true" /> WhatsApp
+                  </a>
+                )}
+                {email && (
+                  <a href={email}>
+                    <Mail size={16} aria-hidden="true" /> E-mail
+                  </a>
+                )}
+              </div>
+            )}
           </div>
           <div className={styles.heroProduct}>
-            <OficinaPreview compact />
+            <OficinaSnapshot />
           </div>
         </div>
       </section>
@@ -138,8 +134,7 @@ export default async function HomePage({
         <div className={styles.wrap}>
           <div className={styles.sectionIntro}>
             <div>
-              <span className={styles.label}>Projetos em destaque</span>
-              <h2 id="work-title">Da ideia à tela.</h2>
+              <h2 id="work-title">Exemplos de projetos</h2>
             </div>
             <Link href="/projetos" className={styles.inlineLink}>
               Ver portfólio <ArrowUpRight size={17} />
@@ -180,7 +175,7 @@ export default async function HomePage({
                 aria-hidden="true"
               >
                 <div className={styles.orderSample}>
-                  <Wrench size={16} /> <strong>OS #0182</strong>
+                  <Wrench size={16} /> <strong>OS #{oficina.number}</strong>
                   <span>
                     <Check size={13} /> Pronta para entrega
                   </span>
@@ -239,7 +234,7 @@ export default async function HomePage({
         <div className={styles.wrap}>
           <div className={styles.sectionIntro}>
             <div>
-              <h2 id="demo-title">Experimente antes de conversar.</h2>
+              <h2 id="demo-title">Demonstrações interativas</h2>
             </div>
             <p>
               Escolha um exemplo e acompanhe cada etapa. As demonstrações usam
@@ -268,10 +263,7 @@ export default async function HomePage({
         <div className={styles.wrap}>
           <div className={styles.sectionIntro}>
             <div>
-              <span className={styles.label}>Como podemos ajudar</span>
-              <h2 id="service-title">
-                Tecnologia para cada etapa do trabalho.
-              </h2>
+              <h2 id="service-title">Serviços</h2>
             </div>
             <Link href="/servicos" className={styles.inlineLink}>
               Ver todos os serviços <ArrowUpRight size={17} />
@@ -319,27 +311,26 @@ export default async function HomePage({
           <div className={styles.wrap}>
             <div className={styles.sectionIntro}>
               <div>
-                <span className={styles.label}>Como trabalhamos</span>
-                <h2 id="approach-title">{differentials.title}</h2>
+                <h2 id="approach-title">Como eu trabalho</h2>
               </div>
-              <p>{differentials.description}</p>
+              <p>Eu acompanho o projeto da primeira conversa à entrega.</p>
             </div>
             <div className={styles.differences}>
               {[
                 {
                   title: "Mapa do processo",
                   description:
-                    "Entendemos as etapas, as pessoas envolvidas e as necessidades do projeto.",
+                    "Eu registro as etapas, os responsáveis e as informações que já circulam na empresa.",
                 },
                 {
                   title: "Protótipo",
                   description:
-                    "Apresentamos uma proposta visual para conversar sobre o caminho antes da construção.",
+                    "Eu mostro as telas e o fluxo principal para você revisar antes da construção.",
                 },
                 {
                   title: "Entrega validada e documentada",
                   description:
-                    "Validamos o que foi desenvolvido e documentamos a solução entregue.",
+                    "Eu testo os caminhos combinados com você e documento como usar o que foi entregue.",
                 },
               ].map(({ title, description }) => (
                 <article key={title}>
@@ -406,12 +397,10 @@ export default async function HomePage({
       <section className={styles.finish} aria-labelledby="contact-title">
         <div className={`${styles.wrap} ${styles.finishInner}`}>
           <div>
-            <h2 id="contact-title">
-              Como seria uma solução para a sua empresa?
-            </h2>
+            <h2 id="contact-title">Orçamento para seu projeto</h2>
             <p>
-              Conte o que você precisa. Podemos marcar uma conversa e apresentar
-              uma prévia do que faria sentido para o seu projeto.
+              Conte o que precisa resolver. Posso marcar uma conversa e mostrar
+              como as primeiras telas ou etapas do projeto ficariam.
             </p>
           </div>
           <Link href="/orcamento" className={styles.primary}>

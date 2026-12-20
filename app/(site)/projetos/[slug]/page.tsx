@@ -5,6 +5,10 @@ import { cache } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { BrandIcon } from "@/components/brand/brand";
 import { JsonLd } from "@/components/site/json-ld";
+import {
+  isLegacyPlatformCover,
+  PlatformFlow,
+} from "@/components/site/platform-flow";
 import { getPublicProjects } from "@/lib/server/public";
 import { breadcrumbSchema, getSiteOrigin, pageMetadata } from "@/lib/seo";
 import { safeImageUrl, safeWebUrl } from "@/lib/public-links";
@@ -23,7 +27,9 @@ export async function generateMetadata({ params }: Props) {
     title: project.title,
     description: project.description,
     path: `/projetos/${project.slug}`,
-    image: project.image,
+    image: isLegacyPlatformCover(project.slug, project.image)
+      ? undefined
+      : project.image,
   });
 }
 
@@ -35,6 +41,7 @@ export default async function ProjectDetail({ params }: Props) {
   ]);
   if (!project) notFound();
   const cover = safeImageUrl(project.image);
+  const legacyCover = isLegacyPlatformCover(project.slug, cover);
   const externalUrl = safeWebUrl(project.url);
   const kind =
     project.kind === "concept"
@@ -110,16 +117,20 @@ export default async function ProjectDetail({ params }: Props) {
             </a>
           )}
         </div>
-        {cover && (
-          <Image
-            src={cover}
-            alt={`Visão do projeto ${project.title}`}
-            width={1200}
-            height={675}
-            className={styles.cover}
-            sizes="(max-width: 760px) 100vw, 1100px"
-            unoptimized
-          />
+        {legacyCover ? (
+          <PlatformFlow />
+        ) : (
+          cover && (
+            <Image
+              src={cover}
+              alt={`Visão do projeto ${project.title}`}
+              width={1200}
+              height={675}
+              className={styles.cover}
+              sizes="(max-width: 760px) 100vw, 1100px"
+              unoptimized
+            />
+          )
         )}
       </section>
       {(sections.length > 0 || gallery.length > 0) && (

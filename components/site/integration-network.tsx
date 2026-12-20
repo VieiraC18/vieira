@@ -18,22 +18,26 @@ import styles from "./integration-network.module.css";
 const stages = [
   {
     title: "Pedido recebido",
-    detail: "O formulário cria o pedido #0248 com a mensagem do cliente.",
+    detail:
+      "O formulário do site recebe o relato sobre os freios e cria o pedido #0248.",
     icon: Inbox,
   },
   {
     title: "Assunto identificado",
-    detail: "A automação reconhece o serviço e classifica o orçamento.",
+    detail:
+      "A automação lê o relato do formulário e adiciona a etiqueta Orçamento de oficina ao pedido.",
     icon: Tag,
   },
   {
     title: "Equipe avisada",
-    detail: "A equipe da oficina recebe o resumo para preparar a resposta.",
+    detail:
+      "O pedido classificado vira um resumo com número e assunto para um aviso simulado por e-mail.",
     icon: BellRing,
   },
   {
     title: "Painel atualizado",
-    detail: "O pedido entra na fila de atendimento com o status Novo.",
+    detail:
+      "O painel recebe o pedido classificado e mostra o registro na fila de atendimento com o status Novo.",
     icon: LayoutDashboard,
   },
 ];
@@ -79,10 +83,10 @@ export function IntegrationNetwork() {
   return (
     <div className={styles.layout}>
       <div className={styles.story}>
-        <span className={styles.label}>Integrações sob medida</span>
-        <h2 id="case-title">Um pedido. Quatro etapas conectadas.</h2>
+        <h2 id="case-title">Do formulário ao painel da oficina</h2>
         <p className={styles.intro}>
-          Veja como um pedido de orçamento chega do site ao painel da oficina.
+          Acompanhe um pedido fictício de revisão de freios. O aviso por e-mail
+          é simulado.
         </p>
         <ol
           className={styles.timeline}
@@ -132,6 +136,7 @@ export function IntegrationNetwork() {
             <div className={styles.heading}>
               <span>Etapa {step + 1} de 4</span>
               <strong>{stages[step].title}</strong>
+              <p className={styles.mobileDetail}>{stages[step].detail}</p>
             </div>
             <div className={styles.ticket}>
               <div className={styles.source}>
@@ -162,7 +167,10 @@ export function IntegrationNetwork() {
             {step >= 2 && (
               <div className={styles.notice}>
                 <CircleCheck size={18} />
-                Aviso simulado enviado à equipe
+                <strong>Aviso simulado enviado à equipe</strong>
+                <span className={styles.noticeChannel}>
+                  Canal de exemplo: e-mail
+                </span>
               </div>
             )}
             <MousePointer2

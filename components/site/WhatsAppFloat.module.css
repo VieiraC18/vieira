@@ -31,3 +31,12 @@
     transform: scale(1.05);
   }
 }
+
+@media (max-width: 600px) {
+  .float {
+    right: calc(8px + env(safe-area-inset-right));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
+  }
+}

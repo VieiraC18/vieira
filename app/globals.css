@@ -1228,13 +1228,9 @@ html[data-theme="light"] .hero-copy h1 span {
   min-height: 115px;
   margin-top: 16px;
   padding: 20px 21px;
-  border: 1px solid rgba(57, 143, 231, 0.19);
+  border: 1px solid var(--editorial-line);
   border-radius: 14px;
-  background: linear-gradient(
-    105deg,
-    rgba(20, 75, 145, 0.18),
-    rgba(12, 26, 44, 0.52)
-  );
+  background: var(--editorial-panel);
 }
 .solution-preview-icon {
   display: grid;
@@ -1242,26 +1238,23 @@ html[data-theme="light"] .hero-copy h1 span {
   width: 42px;
   height: 42px;
   flex: 0 0 auto;
-  color: var(--brand-cyan);
-  border: 1px solid rgba(43, 228, 255, 0.19);
+  color: var(--editorial-accent);
+  border: 1px solid var(--editorial-line);
   border-radius: 12px;
-  background: rgba(25, 126, 174, 0.1);
+  background: var(--editorial-hover);
 }
 .solution-preview-copy {
   flex: 1;
 }
-.solution-preview-copy .eyebrow {
-  font-size: 11px;
-}
-.solution-preview-copy h3 {
+.solution-preview-copy :is(h2, h3) {
   margin: 5px 0 4px;
-  color: var(--ink-strong);
+  color: var(--editorial-text);
   font-family: var(--font-display);
   font-size: 16px;
 }
 .solution-preview-copy p {
   margin: 0;
-  color: var(--muted);
+  color: var(--editorial-muted);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -3900,7 +3893,7 @@ html[data-theme="light"] .hero-section {
     flex: 1;
     min-width: calc(100% - 53px);
   }
-  .solution-preview-copy h3 {
+  .solution-preview-copy :is(h2, h3) {
     font-size: 14px;
   }
   .solution-preview-copy p {

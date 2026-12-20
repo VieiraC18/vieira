@@ -1,14 +1,9 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Mail,
-  MessageSquareText,
-  ShieldCheck,
-} from "lucide-react";
-import { BrandLogo } from "@/components/brand/brand";
+import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { JsonLd } from "@/components/site/json-ld";
 import { getContent, getPublicSettings } from "@/lib/server/public";
 import { defaultContact } from "@/lib/site-content";
+import { defaultContent } from "@/lib/server/defaults";
 import { emailUrl, safeWebUrl, whatsappUrl } from "@/lib/public-links";
 import { breadcrumbSchema, getSiteOrigin, pageMetadata } from "@/lib/seo";
 import styles from "@/components/site/public-content.module.css";
@@ -21,12 +16,20 @@ export async function generateMetadata() {
     path: "/contato",
   });
 }
+
 export default async function ContactPage() {
-  const [content, settings, origin] = await Promise.all([
-    getContent("contact", defaultContact),
+  const [settings, origin, content] = await Promise.all([
     getPublicSettings(),
     getSiteOrigin(),
+    getContent("contact", defaultContact),
   ]);
+  const initialContact = defaultContent.contact as typeof defaultContact;
+  const description = [
+    defaultContact.description,
+    initialContact.description,
+  ].includes(content.description)
+    ? "Me conte como o trabalho acontece hoje e o que você quer resolver."
+    : content.description;
   const whatsapp = whatsappUrl(settings.whatsapp);
   const email = emailUrl(settings.email);
   const socials = [
@@ -45,90 +48,60 @@ export default async function ContactPage() {
           { name: "Contato", path: "/contato" },
         ])}
       />
-      <section className="inner-hero contact-page page-wrap">
+      <section
+        className={`page-wrap ${styles.directPage}`}
+        aria-labelledby="contato-title"
+      >
         <nav className="breadcrumb" aria-label="Você está em">
           <Link href="/">Início</Link>
           <span aria-hidden="true">/</span>
           <span>Contato</span>
         </nav>
-        <div className="contact-panel">
-          <div>
-            <span className="eyebrow">
-              <MessageSquareText size={13} /> FALE COM A VIEIRA SYSTEMS
-            </span>
-            <h1>{content.title}</h1>
-            <p>{content.description}</p>
-            <div className="contact-points">
-              <span>
-                <ShieldCheck size={17} /> Seus dados são usados para entender e
-                responder ao pedido.
-              </span>
-              <span>
-                <MessageSquareText size={17} /> A conversa começa pelo seu
-                cenário.
-              </span>
-            </div>
-            {(whatsapp || email) && (
-              <div className={styles.contactLinks}>
-                {whatsapp && (
-                  <a
-                    href={`${whatsapp}?text=${encodeURIComponent("Olá! Quero conversar com a VIEIRA SYSTEMS sobre um projeto.")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="button button-outline"
-                  >
-                    <MessageSquareText size={16} /> Conversar no WhatsApp
-                    <span className="sr-only"> (abre em nova aba)</span>
-                  </a>
-                )}
-                {email && (
-                  <a href={email} className="button button-ghost">
-                    <Mail size={16} />
-                    {settings.email}
-                  </a>
-                )}
-              </div>
-            )}
-            {socials.length > 0 && (
-              <div className={styles.contactLinks}>
-                {socials.map(({ name, href }) => (
-                  <a
-                    key={name}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="button button-ghost"
-                  >
-                    {name}
-                    <ArrowUpRight size={14} />
-                    <span className="sr-only"> (abre em nova aba)</span>
-                  </a>
-                ))}
-              </div>
-            )}
-            <div className={styles.contactBrand}>
-              <BrandLogo />
-            </div>
-          </div>
-          <div className="contact-action-card">
-            <span className="contact-card-icon">
-              <ArrowUpRight size={21} />
-            </span>
-            <h2>Conte seu projeto</h2>
-            <p>
-              O fluxo leva alguns minutos e organiza as informações para uma
-              conversa mais produtiva.
-            </p>
-            <Link
-              href="/orcamento"
-              className="button button-primary button-large"
+        <header className={styles.directIntro}>
+          <h1 id="contato-title">Fale com Caio Vieira</h1>
+          <p>{description}</p>
+        </header>
+        <ul className={styles.contactChannels}>
+          {whatsapp && (
+            <li>
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                <MessageCircle size={21} aria-hidden="true" />
+                <span>
+                  <strong>WhatsApp</strong>
+                  <small>Conversar no WhatsApp</small>
+                </span>
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            </li>
+          )}
+          {email && (
+            <li>
+              <a href={email}>
+                <Mail size={21} aria-hidden="true" />
+                <span>
+                  <strong>E-mail</strong>
+                  <small>{settings.email}</small>
+                </span>
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            </li>
+          )}
+        </ul>
+        <div className={styles.directActions}>
+          <Link href="/orcamento" className="button button-primary">
+            Pedir orçamento <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+          {socials.map(({ name, href }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
             >
-              Começar agora <ArrowUpRight size={16} />
-            </Link>
-            <small>
-              Sem compromisso e sem precisar de uma especificação técnica.
-            </small>
-          </div>
+              {name} <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          ))}
         </div>
       </section>
     </>

@@ -8,6 +8,10 @@ import { getPublicProjects } from "@/lib/server/public";
 import { breadcrumbSchema, getSiteOrigin, pageMetadata } from "@/lib/seo";
 import { safeImageUrl } from "@/lib/public-links";
 import { OficinaPreview } from "@/components/site/oficina-preview";
+import {
+  isLegacyPlatformCover,
+  PlatformFlow,
+} from "@/components/site/platform-flow";
 import { RelatorioPreview } from "@/components/site/relatorio-preview";
 import styles from "@/components/site/public-content.module.css";
 
@@ -41,12 +45,10 @@ export default async function ProjectsPage() {
           <span>Projetos</span>
         </nav>
         <div className="projects-hero">
-          <span className="eyebrow">PROJETOS E DEMONSTRAÇÕES</span>
-          <h1>Ideias técnicas explicadas pelo problema que resolvem.</h1>
+          <h1>Projetos e demonstrações</h1>
           <p>
-            Software, automação e dados vistos no contexto de cada operação.
-            Cada projeto conta a história do cenário, das escolhas e da solução
-            construída.
+            Veja como um pedido entra pelo site, como uma oficina acompanha uma
+            ordem de serviço e como uma planilha passa por conferência.
           </p>
           <Link href="/#demonstracoes" className="text-link">
             Explorar demonstrações interativas <ArrowUpRight size={16} />
@@ -60,10 +62,9 @@ export default async function ProjectsPage() {
               <span className="eyebrow">DEMONSTRAÇÃO · DADOS FICTÍCIOS</span>
               <h2>Oficina Norte</h2>
               <p>
-                Uma ordem de serviço pode reunir histórico, acompanhamento e um
-                documento para entrega. Experimente a mudança de status abaixo.
+                Altere o status, marque o checklist, consulte o histórico e
+                baixe o PDF com o estado atual da ordem.
               </p>
-              <p>Histórico → ordem → PDF</p>
               <Link
                 href="/orcamento?necessidade=Sistema&exemplo=oficina"
                 className="text-link"
@@ -81,7 +82,6 @@ export default async function ProjectsPage() {
                 Um fluxo pode receber arquivos, conferir os dados e atualizar um
                 painel para acompanhamento.
               </p>
-              <p>Arquivo → validação → painel</p>
               <Link
                 href="/orcamento?necessidade=Automação%20de%20dados"
                 className="text-link"
@@ -93,7 +93,12 @@ export default async function ProjectsPage() {
           </article>
           {projects.length ? (
             projects.map((project, index) => {
-              const cover = safeImageUrl(project.image);
+              const image = safeImageUrl(project.image);
+              const isOldPlatformCover = isLegacyPlatformCover(
+                project.slug,
+                image,
+              );
+              const cover = isOldPlatformCover ? undefined : image;
               const kind =
                 project.kind === "concept"
                   ? "Projeto conceitual"
@@ -115,6 +120,8 @@ export default async function ProjectsPage() {
                           sizes="(max-width: 760px) 100vw, 560px"
                           unoptimized
                         />
+                      ) : isOldPlatformCover ? (
+                        <PlatformFlow />
                       ) : (
                         <div className={styles.projectPlaceholder}>
                           <BrandIcon size={100} decorative />

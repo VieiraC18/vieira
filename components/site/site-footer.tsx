@@ -4,7 +4,7 @@ import { BrandLogo } from "@/components/brand/brand";
 import { CookiePreferencesButton } from "@/components/site/analytics-consent";
 import { safeWebUrl } from "@/lib/public-links";
 import type { PublicSettings } from "@/lib/validators";
-import type { defaultFooter } from "@/lib/site-content";
+import { defaultFooter } from "@/lib/site-content";
 import styles from "@/components/site/public-content.module.css";
 
 export function SiteFooter({
@@ -29,8 +29,14 @@ export function SiteFooter({
           <Link href="/" aria-label="VIEIRA SYSTEMS, início">
             <BrandLogo />
           </Link>
-          <p>{content.description}</p>
-          <span className="footer-location">{settings.slogan}</span>
+          <p>
+            {[
+              defaultFooter.description,
+              "Software, automação e dados construídos a partir do seu processo.",
+            ].includes(content.description)
+              ? "Sites, sistemas e automação desenvolvidos por Caio Vieira."
+              : content.description}
+          </p>
         </div>
         <div className="footer-column">
           <span className="footer-label">EXPLORAR</span>
@@ -49,8 +55,7 @@ export function SiteFooter({
           <Link href="/assessoria">Assessoria</Link>
         </div>
         <div className="footer-contact">
-          <span className="footer-label">PRÓXIMO PASSO</span>
-          <h3>Tem um processo que poderia funcionar melhor?</h3>
+          <span className="footer-label">CONTATO</span>
           <Link href="/orcamento" className="footer-link">
             {content.ctaLabel} <ArrowUpRight size={16} />
           </Link>
@@ -66,7 +71,6 @@ export function SiteFooter({
           <Link href="/politica-de-privacidade">Privacidade</Link>
           <Link href="/termos">Termos</Link>
           <CookiePreferencesButton />
-          <Link href="/admin/login">Acesso administrativo</Link>
         </div>
         {socials.length > 0 && (
           <div

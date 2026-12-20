@@ -90,6 +90,8 @@
   font-size: clamp(1.7rem, 3vw, 3rem);
   line-height: 1.04;
   letter-spacing: -0.055em;
+  overflow-wrap: normal;
+  hyphens: none;
 }
 .copy p {
   margin: 0;
@@ -275,7 +277,6 @@
   font-size: 0.91rem;
 }
 
-.system,
 .workflow,
 .chart,
 .assistant {
@@ -292,64 +293,6 @@
 }
 .visualCaption svg {
   color: var(--demo-accent);
-}
-.order {
-  padding: 15px;
-  border: 1px solid var(--editorial-line);
-  border-radius: 8px;
-  background: var(--editorial-panel);
-}
-.order > strong {
-  display: block;
-  margin: 5px 0 11px;
-}
-.order small,
-.orderBottom {
-  color: var(--demo-muted);
-  font-size: 0.76rem;
-}
-.orderProgress {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
-}
-.orderProgress span {
-  height: 4px;
-  border-radius: 4px;
-  background: var(--surface-3);
-}
-.orderProgress span[data-active="true"] {
-  background: var(--demo-accent);
-  animation: fill-step 460ms var(--ease-premium) both;
-  transform-origin: left;
-}
-.orderBottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 12px;
-}
-.status {
-  color: var(--editorial-accent);
-  font-weight: 700;
-  animation: arrive 340ms var(--ease-premium) both;
-}
-.visualAction {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 38px;
-  padding: 4px 0;
-  margin-top: 9px;
-  border: 0;
-  background: transparent;
-  color: var(--demo-accent);
-  font-size: 0.81rem;
-  font-weight: 700;
-}
-.visualAction:hover {
-  text-decoration: underline;
 }
 .workflow {
   display: grid;

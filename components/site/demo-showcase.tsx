@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import styles from "./demo-showcase.module.css";
 import { recordConversion } from "@/lib/conversion-events";
+import { OficinaPanel } from "@/components/site/oficina-preview";
 
 const demos = [
   {
@@ -33,7 +34,7 @@ const demos = [
     icon: Globe,
     name: "Casa Linha",
     need: "Site",
-    title: "Um site que abre conversas.",
+    title: "Portfólio com formulário de orçamento",
     intro:
       "Um escritório de arquitetura mostra seus projetos e já recebe as informações para montar um orçamento.",
     steps: [
@@ -60,7 +61,7 @@ const demos = [
     icon: LayoutDashboard,
     name: "Oficina Norte",
     need: "Sistema",
-    title: "A equipe sabe o que fazer a seguir.",
+    title: "Ordem de serviço com checklist e PDF",
     intro:
       "Um sistema sob medida acompanha cada ordem de serviço, da entrada do veículo à entrega.",
     steps: [
@@ -85,7 +86,7 @@ const demos = [
     icon: Workflow,
     name: "Distribuidora Serra",
     need: "Automação de processos",
-    title: "O pedido segue seu caminho sozinho.",
+    title: "Validação e encaminhamento de pedidos",
     intro:
       "Um fluxo conecta formulário, registro e atendimento para a equipe acompanhar cada pedido.",
     steps: [
@@ -111,7 +112,7 @@ const demos = [
     icon: BarChart3,
     name: "Loja Horizonte",
     need: "Dashboard",
-    title: "Os números respondem a uma pergunta.",
+    title: "Receita por canal de venda",
     intro:
       "Um painel reúne vendas de canais diferentes para comparar resultados e entender de onde veio a receita.",
     steps: [
@@ -138,7 +139,7 @@ const demos = [
     icon: Sparkles,
     name: "Equipe Atlas",
     need: "Inteligência artificial",
-    title: "A IA consulta a documentação da empresa.",
+    title: "Respostas com base no manual interno",
     intro:
       "Um assistente de atendimento busca a política aplicável e prepara uma resposta para a equipe revisar.",
     steps: [
@@ -161,7 +162,6 @@ const demos = [
   },
 ];
 
-const stageLabels = ["Aguardando", "Em execução", "Pronta para entrega"];
 const salesOnline = [3640, 4950, 4290, 6420, 5750, 7630];
 const salesStores = [3780, 4120, 2980, 4740, 5210, 4910];
 const channels = [
@@ -242,39 +242,7 @@ function DemoVisual({
     );
   }
 
-  if (demo === 1)
-    return (
-      <div className={styles.system}>
-        <div className={styles.visualCaption}>
-          <ClipboardList size={17} /> Ordens de serviço
-        </div>
-        <div className={styles.order}>
-          <small>OS #0182</small>
-          <strong>Revisão preventiva</strong>
-          <div className={styles.orderProgress} aria-hidden="true">
-            {stageLabels.map((label, index) => (
-              <span key={label} data-active={index <= step} />
-            ))}
-          </div>
-          <div className={styles.orderBottom}>
-            <span className={styles.status} key={step}>
-              {stageLabels[step]}
-            </span>
-            <span>Equipe técnica</span>
-          </div>
-        </div>
-        {step < 2 && (
-          <button
-            type="button"
-            className={styles.visualAction}
-            onClick={advance}
-          >
-            {step === 0 ? "Iniciar serviço" : "Concluir serviço"}{" "}
-            <ArrowRight size={14} />
-          </button>
-        )}
-      </div>
-    );
+  if (demo === 1) return <OficinaPanel step={step} advance={advance} />;
 
   if (demo === 2)
     return (
@@ -452,7 +420,7 @@ export function DemoShowcase({ example }: { example?: string }) {
   }
 
   function advanceFromCanvas() {
-    const next = Math.min(step + 1, lastStep);
+    const next = step === lastStep ? 0 : step + 1;
     selectStep(next);
     const nextButton = stepsRef.current?.children.item(next);
     if (nextButton instanceof HTMLButtonElement) nextButton.focus();
@@ -520,7 +488,7 @@ export function DemoShowcase({ example }: { example?: string }) {
               <i />
             </span>
             <span>{active.name}</span>
-            <span className={styles.windowLabel}>Ambiente de demonstração</span>
+            <span className={styles.windowLabel}>Dados fictícios</span>
           </div>
           <div
             className={styles.canvas}

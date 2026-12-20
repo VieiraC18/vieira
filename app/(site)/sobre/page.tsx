@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight, Compass, GitBranch, ScanSearch } from "lucide-react";
-import { BrandLogo } from "@/components/brand/brand";
-import { Reveal } from "@/components/site/reveal";
+import { ArrowUpRight } from "lucide-react";
 import { getContent } from "@/lib/server/public";
 import { defaultAbout } from "@/lib/site-content";
+import { defaultContent } from "@/lib/server/defaults";
 import { breadcrumbSchema, getSiteOrigin, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import styles from "@/components/site/public-content.module.css";
@@ -16,11 +15,19 @@ export async function generateMetadata() {
     path: "/sobre",
   });
 }
+
 export default async function AboutPage() {
   const [content, origin] = await Promise.all([
     getContent("about", defaultAbout),
     getSiteOrigin(),
   ]);
+  const initialAbout = defaultContent.about as typeof defaultAbout;
+  const principle = "Comece pelo problema. A tecnologia vem depois.";
+  const customBody = [defaultAbout.body, initialAbout.body].includes(
+    content.body,
+  )
+    ? ""
+    : content.body.replaceAll(principle, "").trim();
   return (
     <>
       <JsonLd
@@ -29,95 +36,50 @@ export default async function AboutPage() {
           { name: "Sobre", path: "/sobre" },
         ])}
       />
-      <section className="inner-hero page-wrap">
-        <div className="breadcrumb">
+      <section
+        className={`page-wrap ${styles.directPage}`}
+        aria-labelledby="sobre-title"
+      >
+        <nav className="breadcrumb" aria-label="Você está em">
           <Link href="/">Início</Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <span>Sobre</span>
-        </div>
-        <div className="about-hero">
-          <span className="eyebrow">SOBRE A VIEIRA SYSTEMS</span>
-          <h1>{content.title}</h1>
-          <p>{content.description}</p>
+        </nav>
+        <article className={styles.aboutLetter}>
+          <header className={styles.directIntro}>
+            <h1 id="sobre-title">Caio Vieira</h1>
+            <p>Responsável pela Vieira Systems</p>
+          </header>
           <p>
-            Sou Caio Vieira, responsável pela Vieira Systems. Antes de
-            desenvolver ou automatizar, procuro entender como a equipe trabalha,
-            quais informações utiliza e onde surgem as dificuldades. A partir
-            desse mapeamento, desenho uma solução adequada à rotina da empresa.
+            <strong>{principle}</strong>
           </p>
-          <BrandLogo />
-        </div>
-      </section>
-      <section className="section about-manifesto">
-        <div className="page-wrap manifesto-grid">
-          <Reveal>
-            <span className="eyebrow">ENTENDER · DESENVOLVER · EVOLUIR</span>
-            <h2>
-              Primeiro entendemos.
-              <br />
-              <span>Depois desenvolvemos.</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={100}>
-            <div>
-              <p className={styles.paragraphs}>{content.body}</p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-      <section className="section about-principles">
-        <div className="page-wrap">
-          <div className="about-principle-grid">
-            {[
-              [
-                Compass,
-                "Contexto antes da ferramenta",
-                "As decisões técnicas partem do trabalho real e de quem o executa.",
-              ],
-              [
-                ScanSearch,
-                "Clareza em cada etapa",
-                "Explicamos o que será feito, como será validado e o que vem depois.",
-              ],
-              [
-                GitBranch,
-                "Soluções que evoluem",
-                "Construímos com espaço para mudanças, integração e novas necessidades.",
-              ],
-            ].map(([Icon, title, text]) => {
-              const I = Icon as typeof Compass;
-              return (
-                <Reveal key={title as string}>
-                  <article className="about-principle">
-                    <I size={21} />
-                    <h3>{title as string}</h3>
-                    <p>{text as string}</p>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-      <section className="section service-final">
-        <div className="page-wrap">
-          <div className="service-final-panel">
-            <div>
-              <span className="eyebrow">CONVERSA SEM ESPECIFICAÇÃO PRONTA</span>
-              <h2>Conte o que está acontecendo hoje.</h2>
+          {customBody ? (
+            <p className={styles.paragraphs}>{customBody}</p>
+          ) : (
+            <>
               <p>
-                A partir daí, podemos entender juntos quais oportunidades fazem
-                sentido.
+                Na primeira conversa, eu peço para ver como o trabalho acontece
+                hoje. Quero saber quem recebe um pedido, onde a equipe confere
+                os dados e em que ponto precisa copiar informação de uma
+                ferramenta para outra.
               </p>
-            </div>
-            <Link
-              className="button button-primary button-large"
-              href="/orcamento"
-            >
-              Analisar meu processo <ArrowUpRight size={17} />
+              <p>
+                Com esse mapa, eu proponho o que faz sentido construir e mostro
+                os primeiros fluxos ou telas. Depois de combinar o escopo,
+                desenvolvo e testo com você o caminho normal e as exceções da
+                rotina.
+              </p>
+            </>
+          )}
+          <div className={styles.directActions}>
+            <Link href="/contato" className="text-link">
+              Fale comigo <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+            <Link href="/projetos" className="text-link">
+              Ver projetos <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
-        </div>
+        </article>
       </section>
     </>
   );

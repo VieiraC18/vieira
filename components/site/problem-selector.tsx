@@ -31,8 +31,10 @@ const icons: Record<string, typeof Workflow> = {
 };
 export function ProblemSelector({
   items = defaultProblems,
+  resultHeading: ResultHeading = "h3",
 }: {
   items?: typeof defaultProblems;
+  resultHeading?: "h2" | "h3";
 }) {
   const [selected, setSelected] = useState(0);
   const item = items[selected] ?? items[0];
@@ -68,15 +70,14 @@ export function ProblemSelector({
           <Wrench size={18} />
         </div>
         <div className="solution-preview-copy">
-          <span className="eyebrow">UM CAMINHO POSSÍVEL</span>
-          <h3>{item.need}</h3>
+          <ResultHeading>{item.need}</ResultHeading>
           <p>{item.description}</p>
         </div>
         <Link
           href={`/orcamento?necessidade=${encodeURIComponent(item.need)}`}
           className="button button-outline"
         >
-          Explorar solução <ArrowRight size={16} />
+          Pedir orçamento <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>
     </div>
