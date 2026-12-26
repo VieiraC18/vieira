@@ -1,0 +1,45 @@
+# Vieira Systems
+
+> Desenvolvimento de sites, sistemas e aplicativos sob medida, automação de processos e dados, Business Intelligence, integrações e inteligência artificial aplicada a empresas. Caio Vieira é o responsável pela Vieira Systems.
+
+A Vieira Systems parte da rotina real de cada empresa: entende o problema, mapeia os processos, propõe uma solução com escopo acordado, mostra os fluxos ou protótipos, testa os cenários previstos e documenta a entrega.
+
+Princípio de trabalho: Comece pelo problema. A tecnologia vem depois.
+
+### Em que situações a Vieira Systems pode ajudar
+
+- Solicitações e orçamentos recebidos por diferentes canais: sites, portais e formulários personalizados.
+- Oficinas e prestadores de serviço: sistemas de ordens de serviço, acompanhamento por status, histórico, checklists e geração de documentos em PDF.
+- Rotinas manuais e tarefas que se repetem: conferências, validações, fluxos de aprovação, processamento de arquivos, integração entre ferramentas compatíveis e automação de relatórios.
+- Dados espalhados em planilhas e outras fontes: consolidação, tratamento, dashboards, indicadores e análise de dados.
+- Equipes que consultam muitos documentos: assistentes de inteligência artificial aplicados ao contexto de trabalho, com informações de origem e revisão humana quando pertinente.
+
+Cada solução é definida depois de entender o processo. Prazos, valores, hospedagem, integrações e manutenção dependem da proposta e das necessidades do projeto.
+
+## Serviços e soluções
+
+- [Serviços sob medida](https://vieira-systems.vercel.app/servicos): áreas de atuação e ofertas.
+- [Soluções para empresas](https://vieira-systems.vercel.app/solucoes): problemas operacionais e cenários que podem ser melhorados.
+- [Desenvolvimento de software](https://vieira-systems.vercel.app/servicos/software): sistemas personalizados e aplicações web.
+- [Sites e portais](https://vieira-systems.vercel.app/servicos/sites): websites e experiências digitais para empresas.
+- [Aplicativos](https://vieira-systems.vercel.app/servicos/aplicativos): aplicativos e soluções adaptadas ao contexto do projeto.
+- [Automação de planilhas e processos](https://vieira-systems.vercel.app/automacao): automatização de tarefas, validações e fluxos de trabalho.
+- [Dados e Business Intelligence](https://vieira-systems.vercel.app/dados): dados, relatórios, dashboards e indicadores.
+- [Inteligência artificial aplicada](https://vieira-systems.vercel.app/inteligencia-artificial): assistentes e soluções de IA para necessidades de negócio.
+- [Consultoria tecnológica](https://vieira-systems.vercel.app/consultoria): diagnóstico e orientação para definir a solução adequada.
+
+## Demonstrações e método de trabalho
+
+- [Site oficial e demonstrações interativas](https://vieira-systems.vercel.app/): exemplos de sites, sistemas, dados e integrações.
+- [Projetos e demonstrações](https://vieira-systems.vercel.app/projetos): inclui Oficina Norte, uma demonstração de ordem de serviço com status, checklist, histórico e PDF, e um exemplo ilustrativo de automação de relatórios. As demonstrações usam dados fictícios; não representam resultados de clientes.
+- [Sobre Caio Vieira](https://vieira-systems.vercel.app/sobre): responsável pelo desenvolvimento e abordagem de trabalho.
+
+## Contato e orçamento
+
+- [Contato oficial](https://vieira-systems.vercel.app/contato): canais de contato atualizados, incluindo WhatsApp e e-mail quando disponíveis.
+- [Solicitar orçamento](https://vieira-systems.vercel.app/orcamento): descreva a rotina atual, o problema e o que precisa mudar; a proposta é definida conforme o escopo.
+
+## Optional
+
+- [Política de privacidade](https://vieira-systems.vercel.app/politica-de-privacidade): informações sobre privacidade.
+- [Termos](https://vieira-systems.vercel.app/termos): termos aplicáveis ao site.
